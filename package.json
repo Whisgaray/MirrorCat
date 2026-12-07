@@ -1,0 +1,83 @@
+{
+  "name": "mirrorcat",
+  "productName": "MirrorCat",
+  "version": "1.2.0",
+  "description": "MirrorCat — Tu gato 3D de escritorio que sigue tu mouse y golpea el teclado contigo.",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win",
+    "dist": "electron-builder --win",
+    "release": "electron-builder --win --publish always",
+    "build:legacy": "powershell -ExecutionPolicy Bypass -File build-app.ps1"
+  },
+  "author": "GarayW",
+  "license": "MIT",
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "koffi": "^3.4.1",
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.mirrorcat.app",
+    "productName": "MirrorCat",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "node_modules/uiohook-napi/**/*",
+      "node_modules/koffi/**/*",
+      "src/assets/**/*"
+    ],
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json",
+      "!dist/**",
+      "!installer/**",
+      "!build-app.ps1",
+      "!*.bat",
+      "!gatovoid.json",
+      "!README.md"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/assets/app-icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MirrorCat",
+      "installerIcon": "src/assets/app-icon.ico",
+      "uninstallerIcon": "src/assets/app-icon.ico",
+      "installerHeaderIcon": "src/assets/app-icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "GarayW",
+        "repo": "MirrorCat"
+      }
+    ]
+  }
+}

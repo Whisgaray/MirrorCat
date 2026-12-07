@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:" />
+  <title>MirrorCat</title>
+  <link rel="stylesheet" href="cat.css" />
+</head>
+<body>
+  <!-- Aura cósmica del Modo Frenesí Cósmico -->
+  <div id="voidAura" aria-hidden="true"></div>
+
+  <!-- Indicador visual cuando el Modo Mover está activo -->
+  <div id="moveBadge" class="move-badge hidden">✥ Arrastra al gato al lugar donde te guste</div>
+
+  <!-- Escena 3D de MirrorCat -->
+  <div id="scene3d" class="pet-scene" aria-label="MirrorCat"></div>
+
+  <!-- Capa de partículas (corazones ♥, ronroneos prrr, chispas cósmicas ✦) -->
+  <div id="fx"></div>
+
+  <script type="module" src="cat.js"></script>
+</body>
+</html>
