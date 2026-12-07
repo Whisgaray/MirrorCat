@@ -26,7 +26,18 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build and publish MirrorCat (Windows NSIS)
-        run: npx electron-builder --win --publish always
+      - name: Build MirrorCat (Windows NSIS)
+        run: npx electron-builder --win --publish never
+
+      - name: Publish GitHub Release with Installer & latest.yml
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/MirrorCat-Setup-*.exe
+            dist/MirrorCat-Setup-*.exe.blockmap
+            dist/latest.yml
+          draft: false
+          prerelease: false
+          generate_release_notes: true
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
