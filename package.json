@@ -75,7 +75,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "GarayW",
+        "owner": "Whisgaray",
         "repo": "MirrorCat"
       }
     ]
