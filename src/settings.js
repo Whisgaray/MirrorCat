@@ -1,10 +1,9 @@
-// MirrorCat — Ventana de personalización (v1.1.0, Español / English)
+// MirrorCat — Modern Settings Controller (v1.3.0, English default / Español)
 'use strict';
 
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => [...document.querySelectorAll(sel)];
 
-// Proporciones predeterminadas del Gato 2D (estilo chibi)
 const DEFAULT_CAT_SHAPE = {
   headSize: 1.06,
   earSize: 1.12,
@@ -15,7 +14,6 @@ const DEFAULT_CAT_SHAPE = {
   tailThick: 0.94,
 };
 
-// Proporciones predeterminadas de la Ganutria 2D (estilo chibi)
 const DEFAULT_GANUTRIA_SHAPE = {
   headSize: 1.00,
   earSize: 0.84,
@@ -26,7 +24,6 @@ const DEFAULT_GANUTRIA_SHAPE = {
   tailThick: 0.86,
 };
 
-// Proporciones predeterminadas del Gato Low-Poly (chibi)
 const DEFAULT_LOWPOLY_SHAPE = {
   headSize: 1.04,
   earSize: 1.08,
@@ -37,7 +34,6 @@ const DEFAULT_LOWPOLY_SHAPE = {
   tailThick: 0.96,
 };
 
-// Proporciones predeterminadas de Ganutria Low-Poly (nutria chibi facetada)
 const DEFAULT_GANUTRIA_LOWPOLY_SHAPE = {
   headSize: 0.94,
   earSize: 0.96,
@@ -69,209 +65,52 @@ const getShapeKeyFor = (char) => (
 );
 
 const I18N = {
-  es: {
-    toggleAllTitle: 'Expandir / Contraer secciones',
-    minTitle: 'Minimizar',
-    closeTitle: 'Cerrar',
-    hookWarning: 'No se pudo activar la detección global del teclado. El gato seguirá tu mouse, pero no reaccionará a las teclas fuera de su ventana.',
-    navChar: 'Elegir Personaje',
-    charCat: 'Gato',
-    charGanutria: 'Ganutria',
-    charLowpoly: 'Gato Low-Poly',
-    charGanutriaLowpoly: 'Ganutria Low-Poly',
-    navTricks: 'Probar trucos y reacciones en vivo ✦',
-    actHappy: '♥ Acariciar',
-    actLick: '🐾 Lamerse patita',
-    actStretch: '🙆 Estirarse',
-    actYawn: '🥱 Bostezar',
-    actPounce: '⚡ Saltar',
-    actEar: '👂 Sacudir orejas',
-    actTilt: '🤔 Ladear cabeza',
-    actSleep: '💤 Dormir (zZz)',
-    navFur: 'Estilos de Pelaje',
-    catFurTitle: 'Pelaje del Gato',
-    catFurDesc: 'Colección de pelajes para el Gato y el Gato Low-Poly.',
-    catFurLabel: 'Pelaje del Gato',
-    catCustomCoatSummary: '🎨 Configurar pelaje personalizado del Gato y heterocromía',
-    ccPatternLabel: 'Patrón de pelaje',
-    patSolid: 'Liso minimalista',
-    patTuxedo: 'Esmoquin (pechera y guantes)',
-    patBicolor: 'Bicolor (pecho y máscara en V)',
-    patTabby: 'Atigrado minimalista',
-    patTabbyWhite: 'Maine Coon (atigrado con pecho crema)',
-    patBengal: 'Bengalí (rosetas minimalistas)',
-    patCalico: 'Calicó (parches suaves)',
-    patTortie: 'Carey (manchas ámbar suaves)',
-    patPoints: 'Siamés (máscara y puntas oscuras)',
-    patRagdoll: 'Ragdoll (máscara con llama blanca)',
-    ccFur: 'Pelaje base',
-    ccWhite: 'Pecho / Blanco',
-    ccStripe: 'Rayas',
-    ccSpotA: 'Manchas A',
-    ccSpotB: 'Manchas B',
-    ccEar: 'Orejas / Máscara',
-    ccInner: 'Interior orejas',
-    ccTail: 'Cola',
-    ccEyeLeft: 'Ojo izquierdo',
-    ccEyeRight: 'Ojo derecho',
-    ccPupilLeft: 'Pupila izq.',
-    ccPupilRight: 'Pupila der.',
-    otterFurTitle: 'Pelaje de la Ganutria',
-    otterFurDesc: 'Colección de pelajes para la Ganutria y la Ganutria Low-Poly.',
-    otterFurLabel: 'Pelaje de la Ganutria',
-    otterCustomCoatSummary: '🎨 Configurar pelaje personalizado de la Ganutria',
-    gccFur: 'Pelaje base',
-    gccPatch: 'Pecho y hocico',
-    gccBean: 'Almohadillas (huellitas)',
-    gccStripe: 'Manos, patas y cola',
-    gccInner: 'Interior orejas',
-    gccEye: 'Color de ojos',
-    lpFurTitle: 'Pelaje Low-Poly',
-    lpFurDesc: 'Colección de pelajes facetados exclusivos para el Gato Low-Poly.',
-    lpFurLabel: 'Pelaje Low-Poly',
-    lpCustomCoatSummary: '🎨 Configurar pelaje personalizado Low-Poly',
-    lccFur: 'Pelaje base',
-    lccPatch: 'Pecho y guantes',
-    lccSole: 'Suela de patitas',
-    lccEar: 'Orejas y cola',
-    lccInner: 'Interior orejas / nariz',
-    lccEye: 'Color de ojos',
-    navAppearance: 'Apariencia General',
-    outlineLabel: 'Borde claro alrededor del personaje (Outline)',
-    scaleLabel: 'Tamaño',
-    opacityLabel: 'Opacidad',
-    advModelSummary: '⚙️ Configuración avanzada del modelo',
-    sculptTitle: 'Esculpir Anatomía del Gato',
-    sculptDesc: 'Moldea las proporciones de MirrorCat en tiempo real.',
-    shHead: 'Tamaño de cabeza',
-    shEar: 'Tamaño de orejas',
-    shEye: 'Tamaño de ojos',
-    shTilt: 'Inclinación de ojos',
-    shBody: 'Ancho del cuerpo',
-    shFoot: 'Tamaño de patitas',
-    shTail: 'Grosor de la cola',
-    resetShapeBtn: 'Restaurar proporciones originales',
-    navInput: 'Teclado, Ratón y Mando',
-    showKeyboard: 'Mostrar teclado',
-    showMouse: 'Mostrar ratón (con rueda animada)',
-    leftHandedMouse: 'Modo zurdo (ratón a la izquierda, teclado a la derecha)',
-    capLetters: 'Imprimir letras sobre las teclas del teclado',
-    keyLabels: 'Mostrar etiqueta flotante con la tecla pulsada',
-    chipColorsSummary: '🏷️ Colores de la etiqueta flotante con la tecla pulsada',
-    chipBg: 'Fondo de la etiqueta',
-    chipText: 'Texto de la etiqueta',
-    chipBorder: 'Borde de la etiqueta',
-    holdKeys: 'Mantener patita abajo mientras mantienes la tecla',
-    kbMouseColorsSummary: '🎨 Colores del teclado y ratón',
-    boardColor: 'Base del teclado',
-    keyColor: 'Brillo de teclas',
-    mouseBodyColor: 'Cuerpo del ratón',
-    mouseColor: 'Clics y rueda',
-    gpSectionTitle: 'Configuración del mando',
-    gpConnected: '🎮 Mando conectado',
-    gpDisconnected: 'Sin mando',
-    showGamepad: 'Cambiar automáticamente al mando al conectar o mover las palancas',
-    gamepadTimeoutLabel: 'Volver al teclado tras',
-    gpColorsSummary: '🎮 Personalizar mando',
-    gpPresetDark: 'Negro Clásico',
-    gpPresetWhite: 'Blanco Clásico',
-    gpPresetCosmic: 'Cósmico',
-    gpPresetSakura: 'Sakura',
-    gpBodyColor: 'Carcasa del mando',
-    gpGripColor: 'Agarres y gatillos',
-    gpStickColor: 'Palancas y cruceta',
-    gpAccentColor: 'Luz central y brillo',
-    gpBtnAColor: 'Botón A',
-    gpBtnBColor: 'Botón B',
-    gpBtnXColor: 'Botón X',
-    gpBtnYColor: 'Botón Y',
-    navVoice: 'Voz y Micrófono',
-    voiceDesc: 'Mueve la boca del personaje en vivo al detectar tu voz por micrófono. 100 % local, nunca graba ni envía audio.',
-    voiceEnabledHtml: '<b>Activar detección de voz</b> (animación de boca al hablar)',
-    voiceDeviceLabel: 'Micrófono',
-    voiceDefaultMic: 'Predeterminado del sistema',
-    voiceMeterLabel: 'Nivel de micrófono en vivo',
-    voiceThresholdLabel: 'Umbral de voz (filtro de ruido)',
-    voiceMouthScaleLabel: 'Apertura de boca',
-    voiceHeadBob: 'Mover suavemente la cabecita al ritmo de la voz',
-    voiceWakeOnTalk: 'Despertar al personaje cuando detecte tu voz',
-    scVoiceHtml: 'Atajo para <b>Activar / Desactivar Voz</b>',
-    cosmicSummary: 'Frenesí Cósmico ✦',
-    cosmicDesc: 'Configura la activación del modo Frenesí Cósmico y sus colores de ojos, aura y partículas.',
-    voidEnabledHtml: '<b>Habilitar modo Frenesí Cósmico</b> (aura y chispas al escribir rápido)',
-    voidThresholdLabel: 'Activar Frenesí Cósmico a partir de',
-    eyeColorLabel: 'Color de ojos (MirrorCat Cósmico)',
-    accentColorLabel: 'Color de acento (aura y partículas)',
-    navBehavior: 'Posición, Pantalla Completa y Comportamiento',
-    freeMoveHtml: '<b>Permitir mover al gato en cualquier lado de la pantalla</b> (arrastrar libremente sin limitarse a una esquina)',
-    dragModeRow: 'Modo arrastrar al gato (o usa tu tecla de atajo)',
-    btnMoveCat: '✥ Habilitar arrastre ahora',
-    btnMoveCatActive: '✓ Arrastra al gato al lugar donde gustes',
-    btnResetPos: '⤾ Volver a la esquina',
-    overFullscreenHtml: '<b>Modo pantalla completa</b> (visible encima de juegos y apps fullscreen)',
-    overFullscreenNote: 'En juegos con DirectX 11 / 12 o Vulkan, asegúrate de que el juego esté en Pantalla completa sin bordes (Borderless Fullscreen / Ventana sin bordes) o con las Optimizaciones de pantalla completa de Windows activas',
-    alwaysOnTop: 'Siempre encima de las ventanas normales',
-    clickThrough: 'Atravesar clics (modo fantasma)',
-    privacyMode: 'Modo privado (lentes de sol oscuros y oculta qué tecla pulsas)',
-    followEverywhere: 'Seguir el cursor con la mirada por toda la pantalla',
-    sleepAfterLabel: 'Se duerme tras',
-    particles: 'Partículas (corazones ♥, ronroneos y chispas ✦)',
-    greenScreenHtml: 'Pantalla verde (Mini ventana para <b>OBS / Streaming</b>)',
-    greenScreenNote: 'Convierte al personaje en una mini ventana independiente ("MirrorCat - OBS Green Screen") con fondo verde detectable directamente en Captura de ventana de OBS Studio.',
-    launchAtLogin: 'Iniciar con Windows',
-    navShortcuts: 'Accesos Rápidos (Teclas de Atajo)',
-    shortcutsDescHtml: 'Haz clic en un campo y presiona la tecla o combinación que quieras usar (por ejemplo: <kbd>F8</kbd>, <kbd>Alt+M</kbd>, <kbd>Ctrl+Alt+T</kbd>).',
-    scMoveHtml: 'Atajo para <b>Mover al gato</b> por cualquier lado de la pantalla',
-    scGhostHtml: 'Atajo para <b>Modo Fantasma</b> (atravesar clics)',
-    scPrivacyHtml: 'Atajo para <b>Modo Privado</b>',
-    scVisibleHtml: 'Atajo para <b>Mostrar / Esconder</b> al gato',
-    pressKeyPlaceholder: 'Presiona una tecla…',
-    navStats: 'Estadísticas',
-    statTodayLabel: 'teclas hoy',
-    statTotalLabel: 'teclas en total',
-    statClicksLabel: 'clics',
-    statsNote: '100 % local y privado: solo cuenta pulsaciones, jamás registra texto ni se conecta a servidores.',
-    navLanguage: 'Idioma',
-    resetStatsBtn: 'Reiniciar estadísticas',
-    resetSettingsBtn: 'Restaurar todo por defecto',
-    confirmResetStats: '¿Reiniciar todas las estadísticas?',
-    keysPerSec: 'teclas/s',
-  },
   en: {
-    toggleAllTitle: 'Expand / Collapse sections',
     minTitle: 'Minimize',
     closeTitle: 'Close',
-    hookWarning: 'Global keyboard detection could not be enabled. The cat will follow your mouse, but will not react to keys outside its window.',
-    navChar: 'Choose Character',
+    hookWarning: 'Global keyboard detection could not be enabled. Your companion will follow your mouse, but will not react to keys outside its window.',
+
+    // Tabs
+    tabCompanion: 'Companion',
+    tabControls: 'Controls',
+    tabVoice: 'Voice',
+    tabWindow: 'Window & OBS',
+    tabShortcuts: 'Shortcuts & Stats',
+
+    // Pane headers
+    paneCompanionTitle: 'Your Companion',
+    paneCompanionSub: 'Pick a character, choose a fur style, and customize its look.',
+    paneControlsTitle: 'Controls & Effects',
+    paneControlsSub: 'Keyboard, mouse, controller, and Cosmic Frenzy reactions.',
+    paneVoiceTitle: 'Voice & Microphone',
+    paneWindowTitle: 'Window & OBS',
+    paneWindowSub: 'Streaming capture, screen placement, and desktop behavior.',
+    paneShortcutsTitle: 'Shortcuts & Stats',
+    paneShortcutsSub: 'Your local keystroke counter and global hotkeys.',
+
+    // Companion tab
+    cardCharacter: 'Character',
     charCat: 'Cat',
     charGanutria: 'Ganutria',
     charLowpoly: 'Low-Poly Cat',
     charGanutriaLowpoly: 'Low-Poly Ganutria',
-    navTricks: 'Try Live Tricks & Reactions ✦',
-    actHappy: '♥ Pet',
-    actLick: '🐾 Lick paw',
-    actStretch: '🙆 Stretch',
-    actYawn: '🥱 Yawn',
-    actPounce: '⚡ Pounce',
-    actEar: '👂 Twitch ears',
-    actTilt: '🤔 Tilt head',
-    actSleep: '💤 Sleep (zZz)',
-    navFur: 'Fur Styles',
+    tagChibi: 'Chibi 2D',
+    tagLowpoly: '3D Faceted',
+
     catFurTitle: 'Cat Fur',
-    catFurDesc: 'Fur collection for both Cat and Low-Poly Cat.',
-    catFurLabel: 'Cat Fur',
-    catCustomCoatSummary: '🎨 Configure custom Cat fur & heterochromia',
+    catFurLabel: 'Coat style',
+    catCustomCoatSummary: 'Customize cat fur & eyes',
     ccPatternLabel: 'Fur pattern',
     patSolid: 'Minimalist solid',
-    patTuxedo: 'Tuxedo (chest & gloves)',
-    patBicolor: 'Bicolor (chest & V-mask)',
+    patTuxedo: 'Tuxedo',
+    patBicolor: 'Bicolor (V-mask)',
     patTabby: 'Minimalist tabby',
-    patTabbyWhite: 'Maine Coon (tabby with cream chest)',
-    patBengal: 'Bengal (minimalist rosettes)',
-    patCalico: 'Calico (soft patches)',
-    patTortie: 'Tortoiseshell (soft amber spots)',
-    patPoints: 'Siamese (dark mask & points)',
-    patRagdoll: 'Ragdoll (mask with white blaze)',
+    patTabbyWhite: 'Maine Coon',
+    patBengal: 'Bengal rosettes',
+    patCalico: 'Calico patches',
+    patTortie: 'Tortoiseshell',
+    patPoints: 'Siamese points',
+    patRagdoll: 'Ragdoll',
     ccFur: 'Base fur',
     ccWhite: 'Chest / White',
     ccStripe: 'Stripes',
@@ -284,33 +123,22 @@ const I18N = {
     ccEyeRight: 'Right eye',
     ccPupilLeft: 'Left pupil',
     ccPupilRight: 'Right pupil',
+
     otterFurTitle: 'Ganutria Fur',
-    otterFurDesc: 'Fur collection for both Ganutria and Low-Poly Ganutria.',
-    otterFurLabel: 'Ganutria Fur',
-    otterCustomCoatSummary: '🎨 Configure custom Ganutria fur',
+    otterFurLabel: 'Coat style',
+    otterCustomCoatSummary: 'Customize Ganutria colors',
     gccFur: 'Base coat',
     gccPatch: 'Chest & muzzle',
-    gccBean: 'Paw pads (beans)',
+    gccBean: 'Paw pads',
     gccStripe: 'Hands, paws & tail',
     gccInner: 'Inner ears',
     gccEye: 'Eye color',
-    lpFurTitle: 'Low-Poly Fur',
-    lpFurDesc: 'Exclusive faceted low-poly coats for the Low-Poly Cat.',
-    lpFurLabel: 'Low-Poly Fur',
-    lpCustomCoatSummary: '🎨 Configure custom Low-Poly fur',
-    lccFur: 'Base fur',
-    lccPatch: 'Chest & mittens',
-    lccSole: 'Paw soles',
-    lccEar: 'Ears & tail',
-    lccInner: 'Inner ears / nose',
-    lccEye: 'Eye color',
-    navAppearance: 'General Appearance',
-    outlineLabel: 'Light outline around the character (Outline)',
+
+    cardAppearance: 'Appearance',
     scaleLabel: 'Size',
     opacityLabel: 'Opacity',
-    advModelSummary: '⚙️ Advanced Model Settings',
-    sculptTitle: 'Sculpt Cat Anatomy',
-    sculptDesc: 'Shape MirrorCat proportions in real time.',
+    outlineLabel: 'Light outline around character',
+    advModelSummary: 'Sculpt proportions (Advanced)',
     shHead: 'Head size',
     shEar: 'Ear size',
     shEye: 'Eye size',
@@ -318,92 +146,308 @@ const I18N = {
     shBody: 'Body width',
     shFoot: 'Paw size',
     shTail: 'Tail thickness',
-    resetShapeBtn: 'Restore original proportions',
-    navInput: 'Keyboard, Mouse & Controller',
+    resetShapeBtn: 'Reset proportions',
+
+    cardTricks: 'Live Reactions ✦',
+    actHappy: '♥ Pet',
+    actLick: '🐾 Lick paw',
+    actStretch: '🙆 Stretch',
+    actYawn: '🥱 Yawn',
+    actPounce: '⚡ Pounce',
+    actEar: '👂 Ears',
+    actTilt: '🤔 Tilt head',
+    actSleep: '💤 Sleep',
+
+    // Controls tab
+    cardKeyboardMouse: 'Keyboard & Mouse',
     showKeyboard: 'Show keyboard',
-    showMouse: 'Show mouse (with animated scroll wheel)',
-    leftHandedMouse: 'Left-handed mode (mouse on left, keyboard on right)',
-    capLetters: 'Print letters on keyboard keys',
-    keyLabels: 'Show floating label with pressed key',
-    chipColorsSummary: '🏷️ Floating key label colors',
-    chipBg: 'Label background',
-    chipText: 'Label text',
-    chipBorder: 'Label border',
-    holdKeys: 'Keep paw down while holding a key',
-    kbMouseColorsSummary: '🎨 Keyboard & mouse colors',
+    showMouse: 'Show mouse & scroll wheel',
+    leftHandedMouse: 'Left-handed layout',
+    capLetters: 'Show letters on keys',
+    keyLabels: 'Floating pressed-key badge',
+    holdKeys: 'Hold paw down while key is pressed',
+    kbMouseColorsSummary: 'Customize keyboard, mouse & badge colors',
     boardColor: 'Keyboard base',
     keyColor: 'Key glow',
     mouseBodyColor: 'Mouse body',
     mouseColor: 'Clicks & wheel',
-    gpSectionTitle: 'Controller Settings',
-    gpConnected: '🎮 Controller connected',
+    chipBg: 'Badge background',
+    chipText: 'Badge text',
+    chipBorder: 'Badge border',
+
+    gpSectionTitle: 'Controller',
+    gpConnected: 'Connected',
     gpDisconnected: 'No controller',
-    showGamepad: 'Auto-switch to controller when connected or moved',
+    showGamepad: 'Auto-switch to controller when active',
     gamepadTimeoutLabel: 'Return to keyboard after',
-    gpColorsSummary: '🎮 Customize Controller',
+    gpColorsSummary: 'Customize controller colors',
     gpPresetDark: 'Classic Black',
     gpPresetWhite: 'Classic White',
     gpPresetCosmic: 'Cosmic',
     gpPresetSakura: 'Sakura',
-    gpBodyColor: 'Controller shell',
+    gpBodyColor: 'Shell',
     gpGripColor: 'Grips & triggers',
     gpStickColor: 'Sticks & D-Pad',
-    gpAccentColor: 'Center glow & accent',
+    gpAccentColor: 'Center glow',
     gpBtnAColor: 'Button A',
     gpBtnBColor: 'Button B',
     gpBtnXColor: 'Button X',
     gpBtnYColor: 'Button Y',
-    navVoice: 'Voice & Microphone',
-    voiceDesc: 'Animates your companion’s mouth live when you speak into your mic. 100% local — never records or sends audio.',
-    voiceEnabledHtml: '<b>Enable voice detection</b> (mouth animation when talking)',
-    voiceDeviceLabel: 'Microphone',
-    voiceDefaultMic: 'System default',
-    voiceMeterLabel: 'Live microphone level',
-    voiceThresholdLabel: 'Voice threshold (noise gate)',
-    voiceMouthScaleLabel: 'Mouth opening',
-    voiceHeadBob: 'Gently bob head while talking',
-    voiceWakeOnTalk: 'Wake character when voice is detected',
-    scVoiceHtml: 'Shortcut to <b>Toggle Voice Mode</b>',
+
     cosmicSummary: 'Cosmic Frenzy ✦',
-    cosmicDesc: 'Configure Cosmic Frenzy activation and its eye, aura & particle colors.',
-    voidEnabledHtml: '<b>Enable Cosmic Frenzy mode</b> (aura and sparks when typing fast)',
-    voidThresholdLabel: 'Activate Cosmic Frenzy starting at',
-    eyeColorLabel: 'Eye color (MirrorCat Cosmic)',
-    accentColorLabel: 'Accent color (aura & particles)',
-    navBehavior: 'Position, Fullscreen & Behavior',
-    freeMoveHtml: '<b>Allow moving the cat anywhere on the screen</b> (drag freely without being limited to a corner)',
-    dragModeRow: 'Drag cat mode (or use your shortcut key)',
-    btnMoveCat: '✥ Enable drag now',
-    btnMoveCatActive: '✓ Drag the cat anywhere you like',
-    btnResetPos: '⤾ Return to corner',
-    overFullscreenHtml: '<b>Fullscreen mode</b> (visible above fullscreen games & apps)',
-    overFullscreenNote: 'In DirectX 11 / 12 or Vulkan games, make sure the game is set to Borderless Fullscreen (Borderless Window) or has Windows Fullscreen Optimizations enabled',
-    alwaysOnTop: 'Always on top of normal windows',
-    clickThrough: 'Click-through (ghost mode)',
-    privacyMode: 'Private mode (dark aviator sunglasses & hides pressed keys)',
-    followEverywhere: 'Follow cursor with gaze across the entire screen',
+    voidEnabledShort: 'Aura & sparks when typing fast',
+    voidThresholdLabel: 'Trigger speed',
+    cosmicColorsSummary: 'Cosmic eye & aura colors',
+    eyeColorLabel: 'Cosmic eye color',
+    accentColorLabel: 'Aura & particle color',
+
+    // Voice tab
+    voiceDesc: 'Animates your companion’s mouth when you talk. 100% local — never records or sends audio.',
+    cardMic: 'Microphone',
+    localBadge: '100% Local',
+    voiceEnabledShort: 'Enable voice lip-sync',
+    voiceDeviceLabel: 'Input device',
+    voiceDefaultMic: 'System default',
+    voiceMeterLabel: 'Live input level',
+    cardVoiceTuning: 'Voice Tuning',
+    voiceThresholdLabel: 'Noise gate threshold',
+    voiceMouthScaleLabel: 'Mouth opening',
+    voiceHeadBob: 'Gentle head bob while talking',
+    voiceWakeOnTalk: 'Wake companion when you speak',
+
+    // Window & OBS tab
+    cardObs: 'OBS / Streaming',
+    greenScreenShort: 'Green screen mini window',
+    greenScreenNote: 'Turns your companion into a standalone window ("MirrorCat - OBS Green Screen") ready for OBS Window Capture.',
+    cardPosition: 'Position',
+    freeMoveShort: 'Move freely anywhere on screen',
+    dragModeRow: 'Quick placement',
+    btnMoveCat: '✥ Enable drag',
+    btnMoveCatActive: '✓ Dragging active',
+    btnResetPos: '⤾ Reset corner',
+    cardBehavior: 'Behavior',
+    overFullscreenShort: 'Stay visible over fullscreen games',
+    overFullscreenNote: 'For DirectX 11/12 or Vulkan games, use Borderless Fullscreen (Borderless Window).',
+    alwaysOnTop: 'Always on top of windows',
+    clickThrough: 'Ghost mode (click-through)',
+    privacyMode: 'Private mode (sunglasses & hide keys)',
+    followEverywhere: 'Follow mouse cursor everywhere',
+    particles: 'Particles (hearts, purrs & sparks)',
     sleepAfterLabel: 'Falls asleep after',
-    particles: 'Particles (hearts ♥, purrs & sparks ✦)',
-    greenScreenHtml: 'Green screen (Mini window for <b>OBS / Streaming</b>)',
-    greenScreenNote: 'Turns the character into a standalone green-screen mini window ("MirrorCat - OBS Green Screen") directly detectable in OBS Studio Window Capture.',
     launchAtLogin: 'Launch with Windows',
-    navShortcuts: 'Quick Access (Keyboard Shortcuts)',
-    shortcutsDescHtml: 'Click a field and press the key or combination you want to use (for example: <kbd>F8</kbd>, <kbd>Alt+M</kbd>, <kbd>Ctrl+Alt+T</kbd>).',
-    scMoveHtml: 'Shortcut to <b>Move the cat</b> anywhere on the screen',
-    scGhostHtml: 'Shortcut for <b>Ghost Mode</b> (click-through)',
-    scPrivacyHtml: 'Shortcut for <b>Private Mode</b>',
-    scVisibleHtml: 'Shortcut to <b>Show / Hide</b> the cat',
+
+    // Shortcuts & Stats tab
+    navStats: 'Activity',
+    statTodayLabel: 'Keys today',
+    statTotalLabel: 'Total keys',
+    statClicksLabel: 'Clicks',
+    statsNote: '100% local & private: counts presses only, never logs typed text.',
+    navShortcuts: 'Global Shortcuts',
+    shortcutsDescHtml: 'Click any field and press a key or combo (e.g. <kbd>F8</kbd>, <kbd>Ctrl+Alt+T</kbd>).',
+    scMoveShort: 'Move companion',
+    scGhostShort: 'Ghost mode (click-through)',
+    scPrivacyShort: 'Private mode',
+    scVisibleShort: 'Show / Hide companion',
+    scVoiceShort: 'Toggle voice mode',
     pressKeyPlaceholder: 'Press a key…',
-    navStats: 'Statistics',
-    statTodayLabel: 'keys today',
-    statTotalLabel: 'total keys',
-    statClicksLabel: 'clicks',
-    statsNote: '100% local and private: only counts keystrokes, never logs text or connects to servers.',
-    navLanguage: 'Language',
-    resetStatsBtn: 'Reset statistics',
-    resetSettingsBtn: 'Restore all defaults',
-    confirmResetStats: 'Reset all statistics?',
+
+    resetStatsBtn: 'Reset stats',
+    resetSettingsBtn: 'Restore defaults',
+    confirmResetStats: 'Reset all keystroke statistics?',
+    confirmResetSettings: 'Restore all settings to defaults?',
     keysPerSec: 'keys/s',
+  },
+  es: {
+    minTitle: 'Minimizar',
+    closeTitle: 'Cerrar',
+    hookWarning: 'No se pudo activar la detección global del teclado. Tu compañero seguirá tu mouse, pero no reaccionará a teclas fuera de su ventana.',
+
+    // Tabs
+    tabCompanion: 'Compañero',
+    tabControls: 'Controles',
+    tabVoice: 'Voz',
+    tabWindow: 'Ventana y OBS',
+    tabShortcuts: 'Atajos y Stats',
+
+    // Pane headers
+    paneCompanionTitle: 'Tu Compañero',
+    paneCompanionSub: 'Elige tu personaje, su pelaje y ajusta su apariencia.',
+    paneControlsTitle: 'Controles y Efectos',
+    paneControlsSub: 'Teclado, ratón, mando y reacciones de Frenesí Cósmico.',
+    paneVoiceTitle: 'Voz y Micrófono',
+    paneWindowTitle: 'Ventana y OBS',
+    paneWindowSub: 'Captura para streaming, posición y comportamiento en escritorio.',
+    paneShortcutsTitle: 'Atajos y Estadísticas',
+    paneShortcutsSub: 'Tu contador local de pulsaciones y teclas rápidas.',
+
+    // Companion tab
+    cardCharacter: 'Personaje',
+    charCat: 'Gato',
+    charGanutria: 'Ganutria',
+    charLowpoly: 'Gato Low-Poly',
+    charGanutriaLowpoly: 'Ganutria Low-Poly',
+    tagChibi: 'Chibi 2D',
+    tagLowpoly: '3D Low-Poly',
+
+    catFurTitle: 'Pelaje del Gato',
+    catFurLabel: 'Estilo de pelaje',
+    catCustomCoatSummary: 'Personalizar pelaje y ojos del gato',
+    ccPatternLabel: 'Patrón de pelaje',
+    patSolid: 'Liso minimalista',
+    patTuxedo: 'Esmoquin',
+    patBicolor: 'Bicolor (máscara en V)',
+    patTabby: 'Atigrado minimalista',
+    patTabbyWhite: 'Maine Coon',
+    patBengal: 'Bengalí (rosetas)',
+    patCalico: 'Calicó (parches)',
+    patTortie: 'Carey',
+    patPoints: 'Siamés',
+    patRagdoll: 'Ragdoll',
+    ccFur: 'Pelaje base',
+    ccWhite: 'Pecho / Blanco',
+    ccStripe: 'Rayas',
+    ccSpotA: 'Manchas A',
+    ccSpotB: 'Manchas B',
+    ccEar: 'Orejas / Máscara',
+    ccInner: 'Interior orejas',
+    ccTail: 'Cola',
+    ccEyeLeft: 'Ojo izquierdo',
+    ccEyeRight: 'Ojo derecho',
+    ccPupilLeft: 'Pupila izq.',
+    ccPupilRight: 'Pupila der.',
+
+    otterFurTitle: 'Pelaje de la Ganutria',
+    otterFurLabel: 'Estilo de pelaje',
+    otterCustomCoatSummary: 'Personalizar colores de la Ganutria',
+    gccFur: 'Pelaje base',
+    gccPatch: 'Pecho y hocico',
+    gccBean: 'Almohadillas',
+    gccStripe: 'Manos, patas y cola',
+    gccInner: 'Interior orejas',
+    gccEye: 'Color de ojos',
+
+    cardAppearance: 'Apariencia',
+    scaleLabel: 'Tamaño',
+    opacityLabel: 'Opacidad',
+    outlineLabel: 'Borde claro alrededor del personaje',
+    advModelSummary: 'Esculpir proporciones (Avanzado)',
+    shHead: 'Tamaño de cabeza',
+    shEar: 'Tamaño de orejas',
+    shEye: 'Tamaño de ojos',
+    shTilt: 'Inclinación de ojos',
+    shBody: 'Ancho del cuerpo',
+    shFoot: 'Tamaño de patitas',
+    shTail: 'Grosor de la cola',
+    resetShapeBtn: 'Restaurar proporciones',
+
+    cardTricks: 'Reacciones en Vivo ✦',
+    actHappy: '♥ Acariciar',
+    actLick: '🐾 Patita',
+    actStretch: '🙆 Estirar',
+    actYawn: '🥱 Bostezar',
+    actPounce: '⚡ Saltar',
+    actEar: '👂 Orejas',
+    actTilt: '🤔 Ladear',
+    actSleep: '💤 Dormir',
+
+    // Controls tab
+    cardKeyboardMouse: 'Teclado y Ratón',
+    showKeyboard: 'Mostrar teclado',
+    showMouse: 'Mostrar ratón con rueda',
+    leftHandedMouse: 'Modo zurdo',
+    capLetters: 'Mostrar letras en teclas',
+    keyLabels: 'Etiqueta flotante de tecla',
+    holdKeys: 'Mantener patita al pulsar',
+    kbMouseColorsSummary: 'Personalizar colores de teclado, ratón y etiqueta',
+    boardColor: 'Base del teclado',
+    keyColor: 'Brillo de teclas',
+    mouseBodyColor: 'Cuerpo del ratón',
+    mouseColor: 'Clics y rueda',
+    chipBg: 'Fondo de etiqueta',
+    chipText: 'Texto de etiqueta',
+    chipBorder: 'Borde de etiqueta',
+
+    gpSectionTitle: 'Mando',
+    gpConnected: 'Conectado',
+    gpDisconnected: 'Sin mando',
+    showGamepad: 'Cambiar automáticamente al usar mando',
+    gamepadTimeoutLabel: 'Volver al teclado tras',
+    gpColorsSummary: 'Personalizar colores del mando',
+    gpPresetDark: 'Negro Clásico',
+    gpPresetWhite: 'Blanco Clásico',
+    gpPresetCosmic: 'Cósmico',
+    gpPresetSakura: 'Sakura',
+    gpBodyColor: 'Carcasa',
+    gpGripColor: 'Agarres y gatillos',
+    gpStickColor: 'Palancas y cruceta',
+    gpAccentColor: 'Luz central',
+    gpBtnAColor: 'Botón A',
+    gpBtnBColor: 'Botón B',
+    gpBtnXColor: 'Botón X',
+    gpBtnYColor: 'Botón Y',
+
+    cosmicSummary: 'Frenesí Cósmico ✦',
+    voidEnabledShort: 'Aura y chispas al escribir rápido',
+    voidThresholdLabel: 'Velocidad de activación',
+    cosmicColorsSummary: 'Colores de ojos y aura cósmica',
+    eyeColorLabel: 'Color de ojos (Cósmico)',
+    accentColorLabel: 'Color de aura y partículas',
+
+    // Voice tab
+    voiceDesc: 'Mueve la boca del personaje en vivo al hablar. 100 % local — nunca graba ni envía audio.',
+    cardMic: 'Micrófono',
+    localBadge: '100 % Local',
+    voiceEnabledShort: 'Activar detección de voz',
+    voiceDeviceLabel: 'Dispositivo',
+    voiceDefaultMic: 'Predeterminado del sistema',
+    voiceMeterLabel: 'Nivel en vivo',
+    cardVoiceTuning: 'Ajustes de Voz',
+    voiceThresholdLabel: 'Umbral (filtro de ruido)',
+    voiceMouthScaleLabel: 'Apertura de boca',
+    voiceHeadBob: 'Mover cabecita al hablar',
+    voiceWakeOnTalk: 'Despertar al escuchar tu voz',
+
+    // Window & OBS tab
+    cardObs: 'OBS / Streaming',
+    greenScreenShort: 'Mini ventana de pantalla verde',
+    greenScreenNote: 'Convierte al personaje en una ventana independiente ("MirrorCat - OBS Green Screen") lista para Captura de ventana en OBS.',
+    cardPosition: 'Posición',
+    freeMoveShort: 'Mover libremente por toda la pantalla',
+    dragModeRow: 'Ubicación rápida',
+    btnMoveCat: '✥ Activar arrastre',
+    btnMoveCatActive: '✓ Arrastre activo',
+    btnResetPos: '⤾ Volver a esquina',
+    cardBehavior: 'Comportamiento',
+    overFullscreenShort: 'Visible encima de juegos fullscreen',
+    overFullscreenNote: 'En juegos DirectX 11/12 o Vulkan, usa Pantalla completa sin bordes (Borderless Window).',
+    alwaysOnTop: 'Siempre encima de ventanas',
+    clickThrough: 'Modo fantasma (atravesar clics)',
+    privacyMode: 'Modo privado (lentes y ocultar teclas)',
+    followEverywhere: 'Seguir cursor por toda la pantalla',
+    particles: 'Partículas (corazones, ronroneos y chispas)',
+    sleepAfterLabel: 'Se duerme tras',
+    launchAtLogin: 'Iniciar con Windows',
+
+    // Shortcuts & Stats tab
+    navStats: 'Actividad',
+    statTodayLabel: 'Teclas hoy',
+    statTotalLabel: 'Teclas en total',
+    statClicksLabel: 'Clics',
+    statsNote: '100 % local y privado: solo cuenta pulsaciones, jamás registra texto.',
+    navShortcuts: 'Atajos Globales',
+    shortcutsDescHtml: 'Haz clic en un campo y presiona una tecla o combinación (ej. <kbd>F8</kbd>, <kbd>Ctrl+Alt+T</kbd>).',
+    scMoveShort: 'Mover compañero',
+    scGhostShort: 'Modo fantasma (atravesar clics)',
+    scPrivacyShort: 'Modo privado',
+    scVisibleShort: 'Mostrar / Esconder',
+    scVoiceShort: 'Activar / Desactivar voz',
+    pressKeyPlaceholder: 'Presiona una tecla…',
+
+    resetStatsBtn: 'Reiniciar stats',
+    resetSettingsBtn: 'Restaurar valores',
+    confirmResetStats: '¿Reiniciar todas las estadísticas?',
+    confirmResetSettings: '¿Restaurar toda la configuración por defecto?',
+    keysPerSec: 'teclas/s',
   },
 };
 
@@ -439,8 +483,8 @@ const GP_PRESETS = {
   },
 };
 
-const getLang = () => (current.language === 'en' ? 'en' : 'es');
-const t = (key) => (I18N[getLang()] && I18N[getLang()][key]) || I18N.es[key] || key;
+const getLang = () => (current.language === 'es' ? 'es' : 'en');
+const t = (key) => (I18N[getLang()] && I18N[getLang()][key]) || I18N.en[key] || key;
 
 const formatters = {
   scale: (v) => `${Math.round(v * 100)} %`,
@@ -456,6 +500,23 @@ const prettyShortcut = (acc) =>
   String(acc || '')
     .replace('CommandOrControl', 'Ctrl')
     .replace('Control', 'Ctrl');
+
+// Sidebar tab navigation
+for (const tabBtn of $$('.tab-btn')) {
+  tabBtn.addEventListener('click', () => {
+    const target = tabBtn.dataset.tab;
+    for (const b of $$('.tab-btn')) {
+      const active = b.dataset.tab === target;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', String(active));
+    }
+    for (const pane of $$('.tab-pane')) {
+      pane.classList.toggle('active', pane.dataset.pane === target);
+    }
+    const content = $('.content');
+    if (content) content.scrollTop = 0;
+  });
+}
 
 function populateCoatDropdowns(lang) {
   const en = lang === 'en';
@@ -484,26 +545,12 @@ function populateCoatDropdowns(lang) {
     }
     if (prevVal) gSelect.value = prevVal;
   }
-
-  const lpSelect = $('#lowpolyCoatSelect');
-  if (lpSelect && Array.isArray(lowpolyCoatsCache) && lowpolyCoatsCache.length > 0) {
-    const prevVal = current.lowpolyCoatId || lpSelect.value;
-    lpSelect.innerHTML = '';
-    for (const c of lowpolyCoatsCache) {
-      const opt = document.createElement('option');
-      opt.value = c.id;
-      opt.textContent = en ? (c.labelEn || c.label) : c.label;
-      lpSelect.appendChild(opt);
-    }
-    if (prevVal) lpSelect.value = prevVal;
-  }
 }
 
 function applyLanguage(lang) {
-  const dict = I18N[lang] || I18N.es;
+  const dict = I18N[lang] || I18N.en;
   document.documentElement.lang = lang;
 
-  $('#btnToggleAll')?.setAttribute('title', dict.toggleAllTitle);
   $('#btnMinimizeWin')?.setAttribute('title', dict.minTitle);
   $('#btnCloseWin')?.setAttribute('title', dict.closeTitle);
 
@@ -537,7 +584,6 @@ function render(s) {
   const lang = getLang();
   applyLanguage(lang);
 
-  // Controles directos data-key
   for (const input of $$('[data-key]')) {
     const key = input.dataset.key;
     if (document.activeElement === input && input.type === 'text') continue;
@@ -545,9 +591,14 @@ function render(s) {
     else if (s[key] !== undefined) input.value = s[key];
   }
 
-  // Habilitar / deshabilitar filas dependientes (Frenesí, Voz, Mando)
+  // Contextual fur card: only show the active species's fur selector
+  const activeChar = getActiveChar(s);
+  const isGanutria = activeChar === 'ganutria' || activeChar === 'ganutria-lowpoly';
+  $('#catSkinsSection')?.classList.toggle('hidden', isGanutria);
+  $('#ganutriaSkinsSection')?.classList.toggle('hidden', !isGanutria);
+
+  // Dependent row states
   $('#voidThresholdRow')?.classList.toggle('disabled', s.voidEnabled === false);
-  $('#petNameRow')?.classList.toggle('disabled', s.showName === false);
   $('#gamepadTimeoutRow')?.classList.toggle('disabled', s.showGamepad === false);
   const voiceOff = !s.voiceEnabled;
   for (const id of ['#voiceDeviceRow', '#voiceMeterBox', '#voiceThresholdRow', '#voiceMouthScaleRow', '#voiceHeadBobRow', '#voiceWakeRow']) {
@@ -557,20 +608,18 @@ function render(s) {
   if (threshMark) threshMark.style.left = `${Math.max(4, Math.min(96, s.voiceThreshold ?? 18))}%`;
   updateGpBadge();
 
-  // Outputs formateados
   for (const out of $$('[data-out]')) {
     const key = out.dataset.out;
     out.textContent = formatters[key] ? formatters[key](s[key]) : s[key];
   }
 
-  // Atajos configurables
   for (const inp of $$('[data-shortcut]')) {
     if (inp.classList.contains('recording')) continue;
     const key = inp.dataset.shortcut;
     inp.value = prettyShortcut(s[key]);
   }
 
-  // Pelaje personalizado del Gato
+  // Custom Cat coat
   const cc = s.customCoat || {};
   const ccPattern = $('#ccPattern');
   if (ccPattern && cc.pattern) ccPattern.value = cc.pattern;
@@ -582,7 +631,7 @@ function render(s) {
     $('#customCoatDetails')?.setAttribute('open', '');
   }
 
-  // Pelaje personalizado de la Ganutria
+  // Custom Ganutria coat
   const gcc = s.ganutriaCustomCoat || {};
   for (const input of $$('[data-gcc]')) {
     const k = input.dataset.gcc;
@@ -592,18 +641,7 @@ function render(s) {
     $('#ganutriaCustomCoatDetails')?.setAttribute('open', '');
   }
 
-  // Pelaje personalizado del Gato Low-Poly
-  const lcc = s.lowpolyCustomCoat || {};
-  for (const input of $$('[data-lcc]')) {
-    const k = input.dataset.lcc;
-    if (lcc[k]) input.value = lcc[k];
-  }
-  if (s.lowpolyCoatId === 'lowpoly-custom') {
-    $('#lowpolyCustomCoatDetails')?.setAttribute('open', '');
-  }
-
-  // Controles de anatomía 3D independientes por personaje (Gato / Ganutria / Low-Poly)
-  const activeChar = getActiveChar(s);
+  // 3D anatomy controls per active character
   const shapeKey = getShapeKeyFor(activeChar);
   const defaultShape = getDefaultShapeFor(activeChar);
   const sh = { ...defaultShape, ...(s[shapeKey] || {}) };
@@ -614,12 +652,10 @@ function render(s) {
     if (out) out.textContent = Number(sh[k]).toFixed(2);
   }
 
-  // Selector de personaje (Gato vs Ganutria)
   for (const btn of $$('[data-char]')) {
     btn.classList.toggle('active', btn.dataset.char === activeChar);
   }
 
-  // Swatches de color
   for (const group of $$('.swatches')) {
     const value = String(s[group.dataset.target] || '').toLowerCase();
     for (const b of group.children) b.classList.toggle('active', b.dataset.color === value);
@@ -638,49 +674,21 @@ function renderStats(st) {
 
 const send = (patch) => window.gato.updateSettings(patch).then(render);
 
-// Controles de ventana (Minimizar y Cerrar) en la esquina superior derecha del recuadro
-$('#btnMinimizeWin')?.addEventListener('click', () => {
-  window.gato.minimizeSettings?.();
-});
-$('#btnCloseWin')?.addEventListener('click', () => {
-  window.gato.closeSettings?.();
-});
+$('#btnMinimizeWin')?.addEventListener('click', () => window.gato.minimizeSettings?.());
+$('#btnCloseWin')?.addEventListener('click', () => window.gato.closeSettings?.());
 
-// Acordeón moderno estilo Flow UI para los 9 bloques principales
-for (const block of $$('.nav-block')) {
-  const trigger = block.querySelector('.nav-trigger');
-  trigger?.addEventListener('click', () => {
-    const isOpen = block.classList.toggle('open');
-    trigger.setAttribute('aria-expanded', String(isOpen));
-  });
-}
-
-// Botón superior para expandir o contraer todos los bloques de golpe
-$('#btnToggleAll')?.addEventListener('click', () => {
-  const blocks = $$('.nav-block');
-  const anyClosed = blocks.some((b) => !b.classList.contains('open'));
-  for (const b of blocks) {
-    b.classList.toggle('open', anyClosed);
-    b.querySelector('.nav-trigger')?.setAttribute('aria-expanded', String(anyClosed));
-  }
-});
-
-// Botones de selección de personaje (Gato vs Ganutria)
 for (const btn of $$('[data-char]')) {
   btn.addEventListener('click', () => send({ character: btn.dataset.char }));
 }
 
-// Botones de selección de idioma (Español vs English)
 for (const btn of $$('[data-lang]')) {
   btn.addEventListener('click', () => send({ language: btn.dataset.lang }));
 }
 
-// Botones de trucos y reacciones en vivo
 for (const btn of $$('[data-act]')) {
   btn.addEventListener('click', () => window.gato.triggerAction(btn.dataset.act));
 }
 
-// Controles generales con data-key
 for (const input of $$('[data-key]')) {
   const key = input.dataset.key;
   const handler = () => {
@@ -704,16 +712,12 @@ for (const input of $$('[data-key]')) {
       const targetChar = current.character === 'ganutria-lowpoly' ? 'ganutria-lowpoly' : 'ganutria';
       return send({ character: targetChar, ganutriaCoatId: input.value });
     }
-    if (key === 'lowpolyCoatId') {
-      return send({ character: 'lowpoly', lowpolyCoatId: input.value });
-    }
     return send({ [key]: input.value });
   };
   const evName = (input.type === 'checkbox' || input.tagName === 'SELECT') ? 'change' : 'input';
   input.addEventListener(evName, handler);
 }
 
-// Grabador interactivo de teclas de atajo (Modo Fantasma, Modo Privado, Mostrar/Esconder)
 function eventToAccelerator(e) {
   const modOnly = ['Control', 'Shift', 'Alt', 'Meta', 'OS'];
   if (modOnly.includes(e.key)) return null;
@@ -764,7 +768,6 @@ for (const inp of $$('[data-shortcut]')) {
   });
 }
 
-// Controles de pelaje personalizado del Gato y Gato Low-Poly
 $('#ccPattern')?.addEventListener('change', (e) => {
   const targetChar = current.character === 'lowpoly' ? 'lowpoly' : 'cat';
   send({
@@ -786,7 +789,6 @@ for (const input of $$('[data-cc]')) {
   });
 }
 
-// Controles de pelaje personalizado de la Ganutria y Ganutria Low-Poly
 for (const input of $$('[data-gcc]')) {
   input.addEventListener('input', () => {
     const k = input.dataset.gcc;
@@ -799,19 +801,6 @@ for (const input of $$('[data-gcc]')) {
   });
 }
 
-// Controles de pelaje personalizado del Gato Low-Poly
-for (const input of $$('[data-lcc]')) {
-  input.addEventListener('input', () => {
-    const k = input.dataset.lcc;
-    send({
-      character: 'lowpoly',
-      lowpolyCoatId: 'lowpoly-custom',
-      lowpolyCustomCoat: { ...(current.lowpolyCustomCoat || {}), [k]: input.value },
-    });
-  });
-}
-
-// Controles de anatomía 3D (shape para Gato, ganutriaShape para Ganutria, lowpolyShape para Low-Poly)
 for (const input of $$('[data-shape]')) {
   input.addEventListener('input', () => {
     const k = input.dataset.shape;
@@ -832,14 +821,9 @@ $('#resetShape')?.addEventListener('click', () => {
   send({ [shapeKey]: { ...defaultShape } });
 });
 
-// Botones de movimiento libre del gato por toda la pantalla
 const btnMoveCat = $('#btnMoveCat');
-btnMoveCat?.addEventListener('click', () => {
-  window.gato.toggleMoveMode();
-});
-$('#btnResetPos')?.addEventListener('click', () => {
-  window.gato.resetPosition();
-});
+btnMoveCat?.addEventListener('click', () => window.gato.toggleMoveMode());
+$('#btnResetPos')?.addEventListener('click', () => window.gato.resetPosition());
 window.gato.onMoveMode?.((active) => {
   moveModeActive = Boolean(active);
   if (!btnMoveCat) return;
@@ -889,7 +873,6 @@ for (const btn of $$('[data-gp-preset]')) {
   });
 }
 
-// Muestras rápidas de color
 for (const group of $$('.swatches')) {
   for (const b of group.children) {
     b.style.background = b.dataset.color;
@@ -897,11 +880,11 @@ for (const group of $$('.swatches')) {
   }
 }
 
-$('#resetStats').addEventListener('click', async () => {
+$('#resetStats')?.addEventListener('click', async () => {
   if (confirm(t('confirmResetStats'))) renderStats(await window.gato.resetStats());
 });
-$('#resetSettings').addEventListener('click', async () => {
-  render(await window.gato.resetSettings());
+$('#resetSettings')?.addEventListener('click', async () => {
+  if (confirm(t('confirmResetSettings'))) render(await window.gato.resetSettings());
 });
 
 (async function init() {

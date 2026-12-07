@@ -1,7 +1,7 @@
 {
   "name": "mirrorcat",
   "productName": "MirrorCat",
-  "version": "1.2.0",
+  "version": "1.21.0",
   "description": "MirrorCat — Tu gato 3D de escritorio que sigue tu mouse y golpea el teclado contigo.",
   "main": "main.js",
   "private": true,

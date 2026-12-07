@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:" />
@@ -7,690 +7,555 @@
   <link rel="stylesheet" href="settings.css" />
 </head>
 <body>
-  <div class="menu-shell">
-    <div class="menu-card">
-      <!-- Barra superior arrastrable estilo Flow UI con botones de minimizar y cerrar -->
-      <header class="brand-bar">
-        <button type="button" id="btnToggleAll" class="brand-menu-btn" title="Expandir / Contraer secciones">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="16" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-        <div class="brand-title">
-          <img src="assets/logo-menu.png" alt="MirrorCat" class="brand-logo-img" />
-          <span class="logo">MirrorCat</span>
-          <span class="version-tag" id="versionTag">v1.2.0</span>
+  <div class="app-shell">
+    <!-- Top draggable bar -->
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo-menu.png" alt="MirrorCat" class="brand-logo" />
+        <span class="brand-name">MirrorCat</span>
+        <span class="version-pill" id="versionTag">v1.21.0</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="es">ES</button>
         </div>
-        <div class="window-controls">
-          <button type="button" id="btnMinimizeWin" class="win-btn" title="Minimizar">
+
+        <div class="win-controls">
+          <button type="button" id="btnMinimizeWin" class="win-btn" title="Minimize">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="5" y1="12" x2="19" y2="12"></line>
             </svg>
           </button>
-          <button type="button" id="btnCloseWin" class="win-btn win-close" title="Cerrar">
+          <button type="button" id="btnCloseWin" class="win-btn win-close" title="Close">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
               <line x1="6" y1="6" x2="18" y2="18"></line>
               <line x1="18" y1="6" x2="6" y2="18"></line>
             </svg>
           </button>
         </div>
-      </header>
-
-      <div id="hookWarning" class="warning hidden" data-i18n="hookWarning">
-        No se pudo activar la detección global del teclado. El gato seguirá tu mouse,
-        pero no reaccionará a las teclas fuera de su ventana.
       </div>
+    </header>
 
-      <div class="nav-list">
-        <!-- Idioma / Language -->
-        <section class="nav-block" data-block="language">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navLanguage">Idioma</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
+    <div class="workspace">
+      <!-- Clean Left Navigation Sidebar -->
+      <aside class="sidebar">
+        <nav class="side-nav" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="companion" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a7 7 0 0 0-7 7v4a7 7 0 0 0 14 0V9a7 7 0 0 0-7-7z"></path>
+              <path d="M5 9L3 4l4 2"></path>
+              <path d="M19 9l2-5-4 2"></path>
+              <circle cx="9.5" cy="11.5" r="0.8" fill="currentColor"></circle>
+              <circle cx="14.5" cy="11.5" r="0.8" fill="currentColor"></circle>
+            </svg>
+            <span data-i18n="tabCompanion">Companion</span>
           </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <div class="character-grid">
-                <button type="button" class="char-btn" data-lang="es">
-                  <div class="char-text">
-                    <strong>Español</strong>
-                  </div>
-                </button>
-                <button type="button" class="char-btn" data-lang="en">
-                  <div class="char-text">
-                    <strong>English</strong>
-                  </div>
-                </button>
-              </div>
+
+          <button type="button" class="tab-btn" data-tab="controls" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+              <line x1="6" y1="9" x2="6.01" y2="9"></line>
+              <line x1="10" y1="9" x2="10.01" y2="9"></line>
+              <line x1="14" y1="9" x2="14.01" y2="9"></line>
+              <line x1="18" y1="9" x2="18.01" y2="9"></line>
+              <line x1="7" y1="15" x2="17" y2="15"></line>
+            </svg>
+            <span data-i18n="tabControls">Controls</span>
+          </button>
+
+          <button type="button" class="tab-btn" data-tab="voice" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+            </svg>
+            <span data-i18n="tabVoice">Voice</span>
+          </button>
+
+          <button type="button" class="tab-btn" data-tab="window" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="14" rx="2.5"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="18" x2="12" y2="21"></line>
+            </svg>
+            <span data-i18n="tabWindow">Window &amp; OBS</span>
+          </button>
+
+          <button type="button" class="tab-btn" data-tab="shortcuts" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
+            </svg>
+            <span data-i18n="tabShortcuts">Shortcuts &amp; Stats</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button type="button" id="resetSettings" class="reset-btn" data-i18n="resetSettingsBtn">Restore defaults</button>
+        </div>
+      </aside>
+
+      <!-- Focused Content Area -->
+      <main class="content">
+        <div id="hookWarning" class="warning hidden" data-i18n="hookWarning">
+          Global keyboard detection could not be enabled. Your companion will follow your mouse, but will not react to keys outside its window.
+        </div>
+
+        <!-- TAB 1: COMPANION -->
+        <section class="tab-pane active" data-pane="companion">
+          <div class="pane-head">
+            <h1 data-i18n="paneCompanionTitle">Your Companion</h1>
+            <p data-i18n="paneCompanionSub">Pick a character, choose a fur style, and customize its look.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="cardCharacter">Character</div>
+            <div class="char-grid">
+              <button type="button" class="char-card" data-char="cat">
+                <span class="char-name" data-i18n="charCat">Cat</span>
+                <span class="char-tag" data-i18n="tagChibi">Chibi 2D</span>
+              </button>
+              <button type="button" class="char-card" data-char="ganutria">
+                <span class="char-name" data-i18n="charGanutria">Ganutria</span>
+                <span class="char-tag" data-i18n="tagChibi">Chibi 2D</span>
+              </button>
+              <button type="button" class="char-card" data-char="lowpoly">
+                <span class="char-name" data-i18n="charLowpoly">Low-Poly Cat</span>
+                <span class="char-tag" data-i18n="tagLowpoly">3D Faceted</span>
+              </button>
+              <button type="button" class="char-card" data-char="ganutria-lowpoly">
+                <span class="char-name" data-i18n="charGanutriaLowpoly">Low-Poly Ganutria</span>
+                <span class="char-tag" data-i18n="tagLowpoly">3D Faceted</span>
+              </button>
             </div>
           </div>
-        </section>
 
-        <!-- Bloque 1: Selección de Personaje -->
-        <section class="nav-block" data-block="char">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navChar">Elegir Personaje</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <div class="character-grid">
-                <button type="button" class="char-btn" data-char="cat">
-                  <div class="char-text">
-                    <strong data-i18n="charCat">Gato</strong>
-                  </div>
-                </button>
-                <button type="button" class="char-btn" data-char="ganutria">
-                  <div class="char-text">
-                    <strong data-i18n="charGanutria">Ganutria</strong>
-                  </div>
-                </button>
-                <button type="button" class="char-btn" data-char="lowpoly">
-                  <div class="char-text">
-                    <strong data-i18n="charLowpoly">Gato Low-Poly</strong>
-                  </div>
-                </button>
-                <button type="button" class="char-btn" data-char="ganutria-lowpoly">
-                  <div class="char-text">
-                    <strong data-i18n="charGanutriaLowpoly">Ganutria Low-Poly</strong>
-                  </div>
-                </button>
-              </div>
+          <!-- Fur Style (automatically shows only the active species's fur!) -->
+          <div class="card" id="catSkinsSection">
+            <div class="card-title" data-i18n="catFurTitle">Cat Fur</div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="catFurLabel">Coat style</span>
+              <select data-key="coatId" id="coatSelect"></select>
             </div>
-          </div>
-        </section>
 
-        <!-- Bloque 2: Probar trucos y reacciones -->
-        <section class="nav-block" data-block="tricks">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navTricks">Probar trucos y reacciones en vivo ✦</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <div class="action-grid">
-                <button type="button" class="act-btn" data-act="happy" data-i18n="actHappy">♥ Acariciar</button>
-                <button type="button" class="act-btn" data-act="lick" data-i18n="actLick">🐾 Lamerse patita</button>
-                <button type="button" class="act-btn" data-act="stretch" data-i18n="actStretch">🙆 Estirarse</button>
-                <button type="button" class="act-btn" data-act="yawn" data-i18n="actYawn">🥱 Bostezar</button>
-                <button type="button" class="act-btn" data-act="pounce" data-i18n="actPounce">⚡ Saltar</button>
-                <button type="button" class="act-btn" data-act="ear" data-i18n="actEar">👂 Sacudir orejas</button>
-                <button type="button" class="act-btn" data-act="tilt" data-i18n="actTilt">🤔 Ladear cabeza</button>
-                <button type="button" class="act-btn" data-act="sleep" data-i18n="actSleep">💤 Dormir (zZz)</button>
+            <details id="customCoatDetails" class="drawer">
+              <summary>
+                <span data-i18n="catCustomCoatSummary">Customize cat fur &amp; eyes</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body">
+                <div class="setting-row">
+                  <span class="row-label" data-i18n="ccPatternLabel">Fur pattern</span>
+                  <select id="ccPattern">
+                    <option value="solid" data-i18n="patSolid">Minimalist solid</option>
+                    <option value="tuxedo" data-i18n="patTuxedo">Tuxedo</option>
+                    <option value="bicolor" data-i18n="patBicolor">Bicolor (V-mask)</option>
+                    <option value="tabby" data-i18n="patTabby">Minimalist tabby</option>
+                    <option value="tabbyWhite" data-i18n="patTabbyWhite">Maine Coon</option>
+                    <option value="bengal" data-i18n="patBengal">Bengal rosettes</option>
+                    <option value="calico" data-i18n="patCalico">Calico patches</option>
+                    <option value="tortie" data-i18n="patTortie">Tortoiseshell</option>
+                    <option value="points" data-i18n="patPoints">Siamese points</option>
+                    <option value="ragdoll" data-i18n="patRagdoll">Ragdoll</option>
+                  </select>
+                </div>
+                <div class="color-grid">
+                  <label class="color-chip"><span data-i18n="ccFur">Base fur</span><input type="color" data-cc="fur" /></label>
+                  <label class="color-chip"><span data-i18n="ccWhite">Chest / White</span><input type="color" data-cc="white" /></label>
+                  <label class="color-chip"><span data-i18n="ccStripe">Stripes</span><input type="color" data-cc="stripe" /></label>
+                  <label class="color-chip"><span data-i18n="ccSpotA">Spots A</span><input type="color" data-cc="spotA" /></label>
+                  <label class="color-chip"><span data-i18n="ccSpotB">Spots B</span><input type="color" data-cc="spotB" /></label>
+                  <label class="color-chip"><span data-i18n="ccEar">Ears / Mask</span><input type="color" data-cc="ear" /></label>
+                  <label class="color-chip"><span data-i18n="ccInner">Inner ears</span><input type="color" data-cc="inner" /></label>
+                  <label class="color-chip"><span data-i18n="ccTail">Tail</span><input type="color" data-cc="tail" /></label>
+                  <label class="color-chip"><span data-i18n="ccEyeLeft">Left eye</span><input type="color" data-cc="eyeLeft" /></label>
+                  <label class="color-chip"><span data-i18n="ccEyeRight">Right eye</span><input type="color" data-cc="eyeRight" /></label>
+                  <label class="color-chip"><span data-i18n="ccPupilLeft">Left pupil</span><input type="color" data-cc="pupilLeft" /></label>
+                  <label class="color-chip"><span data-i18n="ccPupilRight">Right pupil</span><input type="color" data-cc="pupilRight" /></label>
+                </div>
               </div>
-            </div>
+            </details>
           </div>
-        </section>
 
-        <!-- Bloque 3: Estilos de Pelaje -->
-        <section class="nav-block" id="furStylesSection" data-block="fur">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"></circle>
-                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"></circle>
-                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"></circle>
-                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"></circle>
-                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navFur">Estilos de Pelaje</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <div class="fur-group" id="catSkinsSection">
-                <h3 data-i18n="catFurTitle">Pelaje del Gato</h3>
-                <p class="section-desc" data-i18n="catFurDesc">Colección de pelajes exclusivos para el modelo del Gato.</p>
-                <label class="row">
-                  <span data-i18n="catFurLabel">Pelaje del Gato</span>
-                  <select data-key="coatId" id="coatSelect"></select>
+          <div class="card hidden" id="ganutriaSkinsSection">
+            <div class="card-title" data-i18n="otterFurTitle">Ganutria Fur</div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="otterFurLabel">Coat style</span>
+              <select data-key="ganutriaCoatId" id="ganutriaCoatSelect"></select>
+            </div>
+
+            <details id="ganutriaCustomCoatDetails" class="drawer">
+              <summary>
+                <span data-i18n="otterCustomCoatSummary">Customize Ganutria colors</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body">
+                <div class="color-grid">
+                  <label class="color-chip"><span data-i18n="gccFur">Base coat</span><input type="color" data-gcc="fur" /></label>
+                  <label class="color-chip"><span data-i18n="gccPatch">Chest &amp; muzzle</span><input type="color" data-gcc="patch" /></label>
+                  <label class="color-chip"><span data-i18n="gccBean">Paw pads</span><input type="color" data-gcc="bean" /></label>
+                  <label class="color-chip"><span data-i18n="gccStripe">Hands, paws &amp; tail</span><input type="color" data-gcc="stripe" /></label>
+                  <label class="color-chip"><span data-i18n="gccInner">Inner ears</span><input type="color" data-gcc="inner" /></label>
+                  <label class="color-chip"><span data-i18n="gccEye">Eye color</span><input type="color" data-gcc="eye" /></label>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Size & Look -->
+          <div class="card">
+            <div class="card-title" data-i18n="cardAppearance">Appearance</div>
+            <label class="setting-row">
+              <span class="row-label"><span data-i18n="scaleLabel">Size</span> <output class="val-pill" data-out="scale"></output></span>
+              <input type="range" data-key="scale" min="0.5" max="2.5" step="0.05" />
+            </label>
+            <label class="setting-row">
+              <span class="row-label"><span data-i18n="opacityLabel">Opacity</span> <output class="val-pill" data-out="opacity"></output></span>
+              <input type="range" data-key="opacity" min="0.2" max="1" step="0.05" />
+            </label>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="outlineLabel">Light outline around character</span>
+              <input type="checkbox" data-key="outline" />
+            </label>
+
+            <details class="drawer" id="advancedModelDetails">
+              <summary>
+                <span data-i18n="advModelSummary">Sculpt proportions (Advanced)</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body">
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shHead">Head size</span> <output class="val-pill" data-shape-out="headSize"></output></span>
+                  <input type="range" data-shape="headSize" min="0.65" max="1.35" step="0.02" />
                 </label>
-
-                <details id="customCoatDetails" class="subpanel">
-                  <summary>
-                    <span data-i18n="catCustomCoatSummary">🎨 Configurar pelaje personalizado del Gato y heterocromía</span>
-                    <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </summary>
-                  <div class="subpanel-body">
-                    <label class="row">
-                      <span data-i18n="ccPatternLabel">Patrón de pelaje</span>
-                      <select id="ccPattern">
-                        <option value="solid" data-i18n="patSolid">Liso minimalista</option>
-                        <option value="tuxedo" data-i18n="patTuxedo">Esmoquin (pechera y guantes)</option>
-                        <option value="bicolor" data-i18n="patBicolor">Bicolor (pecho y máscara en V)</option>
-                        <option value="tabby" data-i18n="patTabby">Atigrado minimalista</option>
-                        <option value="tabbyWhite" data-i18n="patTabbyWhite">Maine Coon (atigrado con pecho crema)</option>
-                        <option value="bengal" data-i18n="patBengal">Bengalí (rosetas minimalistas)</option>
-                        <option value="calico" data-i18n="patCalico">Calicó (parches suaves)</option>
-                        <option value="tortie" data-i18n="patTortie">Carey (manchas ámbar suaves)</option>
-                        <option value="points" data-i18n="patPoints">Siamés (máscara y puntas oscuras)</option>
-                        <option value="ragdoll" data-i18n="patRagdoll">Ragdoll (máscara con llama blanca)</option>
-                      </select>
-                    </label>
-                    <div class="color-grid">
-                      <label class="color-item"><span data-i18n="ccFur">Pelaje base</span><input type="color" data-cc="fur" /></label>
-                      <label class="color-item"><span data-i18n="ccWhite">Pecho / Blanco</span><input type="color" data-cc="white" /></label>
-                      <label class="color-item"><span data-i18n="ccStripe">Rayas</span><input type="color" data-cc="stripe" /></label>
-                      <label class="color-item"><span data-i18n="ccSpotA">Manchas A</span><input type="color" data-cc="spotA" /></label>
-                      <label class="color-item"><span data-i18n="ccSpotB">Manchas B</span><input type="color" data-cc="spotB" /></label>
-                      <label class="color-item"><span data-i18n="ccEar">Orejas / Máscara</span><input type="color" data-cc="ear" /></label>
-                      <label class="color-item"><span data-i18n="ccInner">Interior orejas</span><input type="color" data-cc="inner" /></label>
-                      <label class="color-item"><span data-i18n="ccTail">Cola</span><input type="color" data-cc="tail" /></label>
-                      <label class="color-item"><span data-i18n="ccEyeLeft">Ojo izquierdo</span><input type="color" data-cc="eyeLeft" /></label>
-                      <label class="color-item"><span data-i18n="ccEyeRight">Ojo derecho</span><input type="color" data-cc="eyeRight" /></label>
-                      <label class="color-item"><span data-i18n="ccPupilLeft">Pupila izq.</span><input type="color" data-cc="pupilLeft" /></label>
-                      <label class="color-item"><span data-i18n="ccPupilRight">Pupila der.</span><input type="color" data-cc="pupilRight" /></label>
-                    </div>
-                  </div>
-                </details>
-              </div>
-
-              <hr class="sub-divider" />
-
-              <div class="fur-group" id="ganutriaSkinsSection">
-                <h3 data-i18n="otterFurTitle">Pelaje de la Ganutria</h3>
-                <p class="section-desc" data-i18n="otterFurDesc">Colección de pelajes para la Ganutria y la Ganutria Low-Poly.</p>
-                <label class="row">
-                  <span data-i18n="otterFurLabel">Pelaje de la Ganutria</span>
-                  <select data-key="ganutriaCoatId" id="ganutriaCoatSelect"></select>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shEar">Ear size</span> <output class="val-pill" data-shape-out="earSize"></output></span>
+                  <input type="range" data-shape="earSize" min="0.55" max="1.55" step="0.02" />
                 </label>
-
-                <details id="ganutriaCustomCoatDetails" class="subpanel">
-                  <summary>
-                    <span data-i18n="otterCustomCoatSummary">🎨 Configurar pelaje personalizado de la Ganutria</span>
-                    <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                  </summary>
-                  <div class="subpanel-body">
-                    <div class="color-grid">
-                      <label class="color-item"><span data-i18n="gccFur">Pelaje base</span><input type="color" data-gcc="fur" /></label>
-                      <label class="color-item"><span data-i18n="gccPatch">Pecho y hocico</span><input type="color" data-gcc="patch" /></label>
-                      <label class="color-item"><span data-i18n="gccBean">Almohadillas (huellitas)</span><input type="color" data-gcc="bean" /></label>
-                      <label class="color-item"><span data-i18n="gccStripe">Manos, patas y cola</span><input type="color" data-gcc="stripe" /></label>
-                      <label class="color-item"><span data-i18n="gccInner">Interior orejas</span><input type="color" data-gcc="inner" /></label>
-                      <label class="color-item"><span data-i18n="gccEye">Color de ojos</span><input type="color" data-gcc="eye" /></label>
-                    </div>
-                  </div>
-                </details>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shEye">Eye size</span> <output class="val-pill" data-shape-out="eyeSize"></output></span>
+                  <input type="range" data-shape="eyeSize" min="0.65" max="1.75" step="0.02" />
+                </label>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shTilt">Eye tilt</span> <output class="val-pill" data-shape-out="eyeTilt"></output></span>
+                  <input type="range" data-shape="eyeTilt" min="-0.5" max="0.5" step="0.02" />
+                </label>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shBody">Body width</span> <output class="val-pill" data-shape-out="bodyW"></output></span>
+                  <input type="range" data-shape="bodyW" min="0.65" max="1.35" step="0.02" />
+                </label>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shFoot">Paw size</span> <output class="val-pill" data-shape-out="footSize"></output></span>
+                  <input type="range" data-shape="footSize" min="0.65" max="1.5" step="0.02" />
+                </label>
+                <label class="setting-row">
+                  <span class="row-label"><span data-i18n="shTail">Tail thickness</span> <output class="val-pill" data-shape-out="tailThick"></output></span>
+                  <input type="range" data-shape="tailThick" min="0.45" max="1.55" step="0.02" />
+                </label>
+                <div class="drawer-actions">
+                  <button type="button" id="resetShape" class="btn-soft" data-i18n="resetShapeBtn">Reset proportions</button>
+                </div>
               </div>
+            </details>
+          </div>
+
+          <!-- Live Reactions -->
+          <div class="card">
+            <div class="card-title" data-i18n="cardTricks">Live Reactions ✦</div>
+            <div class="action-grid">
+              <button type="button" class="act-btn" data-act="happy" data-i18n="actHappy">♥ Pet</button>
+              <button type="button" class="act-btn" data-act="lick" data-i18n="actLick">🐾 Lick paw</button>
+              <button type="button" class="act-btn" data-act="stretch" data-i18n="actStretch">🙆 Stretch</button>
+              <button type="button" class="act-btn" data-act="yawn" data-i18n="actYawn">🥱 Yawn</button>
+              <button type="button" class="act-btn" data-act="pounce" data-i18n="actPounce">⚡ Pounce</button>
+              <button type="button" class="act-btn" data-act="ear" data-i18n="actEar">👂 Ears</button>
+              <button type="button" class="act-btn" data-act="tilt" data-i18n="actTilt">🤔 Tilt head</button>
+              <button type="button" class="act-btn" data-act="sleep" data-i18n="actSleep">💤 Sleep</button>
             </div>
           </div>
         </section>
 
-        <!-- Bloque 4: Apariencia General -->
-        <section class="nav-block" data-block="appearance">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="21" x2="4" y2="14"></line>
-                <line x1="4" y1="10" x2="4" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12" y2="3"></line>
-                <line x1="20" y1="21" x2="20" y2="16"></line>
-                <line x1="20" y1="12" x2="20" y2="3"></line>
-                <line x1="1" y1="14" x2="7" y2="14"></line>
-                <line x1="9" y1="8" x2="15" y2="8"></line>
-                <line x1="17" y1="16" x2="23" y2="16"></line>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navAppearance">Apariencia General</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <label class="row check"><span data-i18n="outlineLabel">Borde claro alrededor del personaje (Outline)</span><input type="checkbox" data-key="outline" /></label>
-
-              <label class="row">
-                <span><em data-i18n="scaleLabel" style="font-style:normal">Tamaño</em> <output data-out="scale"></output></span>
-                <input type="range" data-key="scale" min="0.5" max="2.5" step="0.05" />
-              </label>
-              <label class="row">
-                <span><em data-i18n="opacityLabel" style="font-style:normal">Opacidad</em> <output data-out="opacity"></output></span>
-                <input type="range" data-key="opacity" min="0.2" max="1" step="0.05" />
-              </label>
-
-              <details class="subpanel" id="advancedModelDetails">
-                <summary>
-                  <span data-i18n="advModelSummary">⚙️ Configuración avanzada del modelo</span>
-                  <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="subpanel-body">
-                  <h3 class="subpanel-title" data-i18n="sculptTitle">Esculpir Anatomía del Gato</h3>
-                  <p class="section-desc" data-i18n="sculptDesc">Moldea las proporciones de MirrorCat en tiempo real.</p>
-                  <label class="row">
-                    <span><em data-i18n="shHead" style="font-style:normal">Tamaño de cabeza</em> <output data-shape-out="headSize"></output></span>
-                    <input type="range" data-shape="headSize" min="0.65" max="1.35" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shEar" style="font-style:normal">Tamaño de orejas</em> <output data-shape-out="earSize"></output></span>
-                    <input type="range" data-shape="earSize" min="0.55" max="1.55" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shEye" style="font-style:normal">Tamaño de ojos</em> <output data-shape-out="eyeSize"></output></span>
-                    <input type="range" data-shape="eyeSize" min="0.65" max="1.75" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shTilt" style="font-style:normal">Inclinación de ojos</em> <output data-shape-out="eyeTilt"></output></span>
-                    <input type="range" data-shape="eyeTilt" min="-0.5" max="0.5" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shBody" style="font-style:normal">Ancho del cuerpo</em> <output data-shape-out="bodyW"></output></span>
-                    <input type="range" data-shape="bodyW" min="0.65" max="1.35" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shFoot" style="font-style:normal">Tamaño de patitas</em> <output data-shape-out="footSize"></output></span>
-                    <input type="range" data-shape="footSize" min="0.65" max="1.5" step="0.02" />
-                  </label>
-                  <label class="row">
-                    <span><em data-i18n="shTail" style="font-style:normal">Grosor de la cola</em> <output data-shape-out="tailThick"></output></span>
-                    <input type="range" data-shape="tailThick" min="0.45" max="1.55" step="0.02" />
-                  </label>
-                  <div class="row-end">
-                    <button type="button" id="resetShape" class="ghost small" data-i18n="resetShapeBtn">Restaurar proporciones originales</button>
-                  </div>
-                </div>
-              </details>
-            </div>
+        <!-- TAB 2: CONTROLS -->
+        <section class="tab-pane" data-pane="controls">
+          <div class="pane-head">
+            <h1 data-i18n="paneControlsTitle">Controls &amp; Effects</h1>
+            <p data-i18n="paneControlsSub">Keyboard, mouse, controller, and Cosmic Frenzy reactions.</p>
           </div>
-        </section>
 
-        <!-- Bloque 5: Teclado y Ratón -->
-        <section class="nav-block" data-block="input">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="4" width="20" height="16" rx="2" ry="2"></rect>
-                <line x1="6" y1="8" x2="6.01" y2="8"></line>
-                <line x1="10" y1="8" x2="10.01" y2="8"></line>
-                <line x1="14" y1="8" x2="14.01" y2="8"></line>
-                <line x1="18" y1="8" x2="18.01" y2="8"></line>
-                <line x1="8" y1="12" x2="8.01" y2="12"></line>
-                <line x1="12" y1="12" x2="12.01" y2="12"></line>
-                <line x1="16" y1="12" x2="16.01" y2="12"></line>
-                <line x1="7" y1="16" x2="17" y2="16"></line>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navInput">Teclado, Ratón y Mando</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <label class="row check"><span data-i18n="showKeyboard">Mostrar teclado</span><input type="checkbox" data-key="showKeyboard" /></label>
-              <label class="row check"><span data-i18n="showMouse">Mostrar ratón (con rueda animada)</span><input type="checkbox" data-key="showMouse" /></label>
-              <label class="row check"><span data-i18n="leftHandedMouse">Modo zurdo (ratón a la izquierda, teclado a la derecha)</span><input type="checkbox" data-key="leftHandedMouse" /></label>
-              <label class="row check"><span data-i18n="capLetters">Imprimir letras sobre las teclas del teclado</span><input type="checkbox" data-key="capLetters" /></label>
-              <label class="row check"><span data-i18n="keyLabels">Mostrar etiqueta flotante con la tecla pulsada</span><input type="checkbox" data-key="keyLabels" /></label>
-              <details class="subpanel" id="chipColorsPanel">
-                <summary>
-                  <span data-i18n="chipColorsSummary">🏷️ Colores de la etiqueta flotante con la tecla pulsada</span>
-                  <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="subpanel-body color-grid">
-                  <label class="color-item"><span data-i18n="chipBg">Fondo de la etiqueta</span><input type="color" data-key="chipBgColor" /></label>
-                  <label class="color-item"><span data-i18n="chipText">Texto de la etiqueta</span><input type="color" data-key="chipTextColor" /></label>
-                  <label class="color-item"><span data-i18n="chipBorder">Borde de la etiqueta</span><input type="color" data-key="chipBorderColor" /></label>
-                </div>
-              </details>
-              <label class="row check"><span data-i18n="holdKeys">Mantener patita abajo mientras mantienes la tecla</span><input type="checkbox" data-key="holdKeys" /></label>
+          <div class="card">
+            <div class="card-title" data-i18n="cardKeyboardMouse">Keyboard &amp; Mouse</div>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="showKeyboard">Show keyboard</span><input type="checkbox" data-key="showKeyboard" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="showMouse">Show mouse &amp; scroll wheel</span><input type="checkbox" data-key="showMouse" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="leftHandedMouse">Left-handed layout</span><input type="checkbox" data-key="leftHandedMouse" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="capLetters">Show letters on keys</span><input type="checkbox" data-key="capLetters" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="keyLabels">Floating pressed-key badge</span><input type="checkbox" data-key="keyLabels" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="holdKeys">Hold paw down while key is pressed</span><input type="checkbox" data-key="holdKeys" /></label>
 
-              <details class="subpanel">
-                <summary>
-                  <span data-i18n="kbMouseColorsSummary">🎨 Colores del teclado y ratón</span>
-                  <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="subpanel-body color-grid">
-                  <label class="color-item"><span data-i18n="boardColor">Base del teclado</span><input type="color" data-key="boardColor" /></label>
-                  <label class="color-item"><span data-i18n="keyColor">Brillo de teclas</span><input type="color" data-key="keyColor" /></label>
-                  <label class="color-item"><span data-i18n="mouseBodyColor">Cuerpo del ratón</span><input type="color" data-key="mouseBodyColor" /></label>
-                  <label class="color-item"><span data-i18n="mouseColor">Clics y rueda</span><input type="color" data-key="mouseColor" /></label>
-                </div>
-              </details>
-
-              <hr class="sub-divider" />
-
-              <div class="gp-header-row">
-                <h3 class="sub-heading" data-i18n="gpSectionTitle">Configuración del mando</h3>
-                <span id="gpStatusBadge" class="status-pill" data-i18n="gpDisconnected">Sin mando</span>
+            <details class="drawer">
+              <summary>
+                <span data-i18n="kbMouseColorsSummary">Customize keyboard, mouse &amp; badge colors</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body color-grid">
+                <label class="color-chip"><span data-i18n="boardColor">Keyboard base</span><input type="color" data-key="boardColor" /></label>
+                <label class="color-chip"><span data-i18n="keyColor">Key glow</span><input type="color" data-key="keyColor" /></label>
+                <label class="color-chip"><span data-i18n="mouseBodyColor">Mouse body</span><input type="color" data-key="mouseBodyColor" /></label>
+                <label class="color-chip"><span data-i18n="mouseColor">Clicks &amp; wheel</span><input type="color" data-key="mouseColor" /></label>
+                <label class="color-chip"><span data-i18n="chipBg">Badge background</span><input type="color" data-key="chipBgColor" /></label>
+                <label class="color-chip"><span data-i18n="chipText">Badge text</span><input type="color" data-key="chipTextColor" /></label>
+                <label class="color-chip"><span data-i18n="chipBorder">Badge border</span><input type="color" data-key="chipBorderColor" /></label>
               </div>
-              <label class="row check">
-                <span data-i18n="showGamepad">Cambiar automáticamente al mando al conectar o mover las palancas</span>
-                <input type="checkbox" data-key="showGamepad" />
-              </label>
-              <label class="row" id="gamepadTimeoutRow">
-                <span><em data-i18n="gamepadTimeoutLabel" style="font-style:normal">Volver al teclado tras</em> <output data-out="gamepadTimeout"></output></span>
-                <input type="range" data-key="gamepadTimeout" min="2" max="60" step="1" />
-              </label>
+            </details>
+          </div>
 
-              <details class="subpanel" id="gamepadColorsDetails">
-                <summary>
-                  <span data-i18n="gpColorsSummary">🎮 Personalizar mando</span>
-                  <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="subpanel-body">
-                  <div class="preset-row">
-                    <button type="button" class="ghost small" data-gp-preset="xbox-dark" data-i18n="gpPresetDark">Negro Clásico</button>
-                    <button type="button" class="ghost small" data-gp-preset="xbox-white" data-i18n="gpPresetWhite">Blanco Clásico</button>
-                    <button type="button" class="ghost small" data-gp-preset="cosmic" data-i18n="gpPresetCosmic">Cósmico</button>
-                    <button type="button" class="ghost small" data-gp-preset="sakura" data-i18n="gpPresetSakura">Sakura</button>
-                  </div>
-                  <div class="color-grid">
-                    <label class="color-item"><span data-i18n="gpBodyColor">Carcasa del mando</span><input type="color" data-key="gpBodyColor" /></label>
-                    <label class="color-item"><span data-i18n="gpGripColor">Agarres y gatillos</span><input type="color" data-key="gpGripColor" /></label>
-                    <label class="color-item"><span data-i18n="gpStickColor">Palancas y cruceta</span><input type="color" data-key="gpStickColor" /></label>
-                    <label class="color-item"><span data-i18n="gpAccentColor">Luz central y brillo</span><input type="color" data-key="gpAccentColor" /></label>
-                    <label class="color-item"><span data-i18n="gpBtnAColor">Botón A</span><input type="color" data-key="gpBtnAColor" /></label>
-                    <label class="color-item"><span data-i18n="gpBtnBColor">Botón B</span><input type="color" data-key="gpBtnBColor" /></label>
-                    <label class="color-item"><span data-i18n="gpBtnXColor">Botón X</span><input type="color" data-key="gpBtnXColor" /></label>
-                    <label class="color-item"><span data-i18n="gpBtnYColor">Botón Y</span><input type="color" data-key="gpBtnYColor" /></label>
+          <div class="card">
+            <div class="card-head-inline">
+              <div class="card-title" data-i18n="gpSectionTitle">Controller</div>
+              <span id="gpStatusBadge" class="status-pill" data-i18n="gpDisconnected">No controller</span>
+            </div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="showGamepad">Auto-switch to controller when active</span>
+              <input type="checkbox" data-key="showGamepad" />
+            </label>
+            <label class="setting-row" id="gamepadTimeoutRow">
+              <span class="row-label"><span data-i18n="gamepadTimeoutLabel">Return to keyboard after</span> <output class="val-pill" data-out="gamepadTimeout"></output></span>
+              <input type="range" data-key="gamepadTimeout" min="2" max="60" step="1" />
+            </label>
+
+            <details class="drawer" id="gamepadColorsDetails">
+              <summary>
+                <span data-i18n="gpColorsSummary">Customize controller colors</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body">
+                <div class="preset-row">
+                  <button type="button" class="btn-soft" data-gp-preset="xbox-dark" data-i18n="gpPresetDark">Classic Black</button>
+                  <button type="button" class="btn-soft" data-gp-preset="xbox-white" data-i18n="gpPresetWhite">Classic White</button>
+                  <button type="button" class="btn-soft" data-gp-preset="cosmic" data-i18n="gpPresetCosmic">Cosmic</button>
+                  <button type="button" class="btn-soft" data-gp-preset="sakura" data-i18n="gpPresetSakura">Sakura</button>
+                </div>
+                <div class="color-grid">
+                  <label class="color-chip"><span data-i18n="gpBodyColor">Shell</span><input type="color" data-key="gpBodyColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpGripColor">Grips &amp; triggers</span><input type="color" data-key="gpGripColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpStickColor">Sticks &amp; D-Pad</span><input type="color" data-key="gpStickColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpAccentColor">Center glow</span><input type="color" data-key="gpAccentColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpBtnAColor">Button A</span><input type="color" data-key="gpBtnAColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpBtnBColor">Button B</span><input type="color" data-key="gpBtnBColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpBtnXColor">Button X</span><input type="color" data-key="gpBtnXColor" /></label>
+                  <label class="color-chip"><span data-i18n="gpBtnYColor">Button Y</span><input type="color" data-key="gpBtnYColor" /></label>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="cosmicSummary">Cosmic Frenzy ✦</div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="voidEnabledShort">Aura &amp; sparks when typing fast</span>
+              <input type="checkbox" data-key="voidEnabled" />
+            </label>
+            <label class="setting-row" id="voidThresholdRow">
+              <span class="row-label"><span data-i18n="voidThresholdLabel">Trigger speed</span> <output class="val-pill" data-out="voidThreshold"></output></span>
+              <input type="range" data-key="voidThreshold" min="2" max="15" step="0.5" />
+            </label>
+
+            <details class="drawer">
+              <summary>
+                <span data-i18n="cosmicColorsSummary">Cosmic eye &amp; aura colors</span>
+                <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </summary>
+              <div class="drawer-body">
+                <div class="swatch-block">
+                  <div class="swatch-head"><span data-i18n="eyeColorLabel">Cosmic eye color</span><input type="color" data-key="eye" /></div>
+                  <div class="swatches" data-target="eye">
+                    <button type="button" data-color="#bfedf8" title="Ice"></button>
+                    <button type="button" data-color="#c6ff4d" title="Acid"></button>
+                    <button type="button" data-color="#ffb52e" title="Amber"></button>
+                    <button type="button" data-color="#c58bff" title="Amethyst"></button>
+                    <button type="button" data-color="#ff4f6d" title="Ruby"></button>
+                    <button type="button" data-color="#ffffff" title="Ghost"></button>
                   </div>
                 </div>
-              </details>
-
-              <details class="subpanel" id="cosmicFrenzyDetails">
-                <summary>
-                  <span data-i18n="cosmicSummary">Frenesí Cósmico ✦</span>
-                  <svg class="sub-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                </summary>
-                <div class="subpanel-body">
-                  <p class="section-desc" data-i18n="cosmicDesc">Configura la activación del modo Frenesí Cósmico y sus colores de ojos, aura y partículas.</p>
-
-                  <label class="row check">
-                    <span data-i18n-html="voidEnabledHtml"><b>Habilitar modo Frenesí Cósmico</b> (aura y chispas al escribir rápido)</span>
-                    <input type="checkbox" data-key="voidEnabled" />
-                  </label>
-
-                  <label class="row" id="voidThresholdRow">
-                    <span><em data-i18n="voidThresholdLabel" style="font-style:normal">Activar Frenesí Cósmico a partir de</em> <output data-out="voidThreshold"></output></span>
-                    <input type="range" data-key="voidThreshold" min="2" max="15" step="0.5" />
-                  </label>
-
-                  <div class="field">
-                    <div class="field-head"><span data-i18n="eyeColorLabel">Color de ojos (MirrorCat Cósmico)</span><input type="color" data-key="eye" /></div>
-                    <div class="swatches" data-target="eye">
-                      <button data-color="#bfedf8" title="Hielo Celeste"></button>
-                      <button data-color="#c6ff4d" title="Ácido"></button>
-                      <button data-color="#ffb52e" title="Ámbar"></button>
-                      <button data-color="#c58bff" title="Amatista"></button>
-                      <button data-color="#ff4f6d" title="Rubí"></button>
-                      <button data-color="#ffffff" title="Fantasma"></button>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <div class="field-head"><span data-i18n="accentColorLabel">Color de acento (aura y partículas)</span><input type="color" data-key="accent" /></div>
-                    <div class="swatches" data-target="accent">
-                      <button data-color="#bbb7d7" title="Lavanda Mirror"></button>
-                      <button data-color="#9b6bff" title="Cósmico"></button>
-                      <button data-color="#ff5fa2" title="Chicle"></button>
-                      <button data-color="#2ee6a6" title="Neón"></button>
-                      <button data-color="#4d8bff" title="Cobalto"></button>
-                      <button data-color="#f4d35e" title="Oro"></button>
-                    </div>
+                <div class="swatch-block">
+                  <div class="swatch-head"><span data-i18n="accentColorLabel">Aura &amp; particle color</span><input type="color" data-key="accent" /></div>
+                  <div class="swatches" data-target="accent">
+                    <button type="button" data-color="#bbb7d7" title="Lavender"></button>
+                    <button type="button" data-color="#9b6bff" title="Cosmic"></button>
+                    <button type="button" data-color="#ff5fa2" title="Pink"></button>
+                    <button type="button" data-color="#2ee6a6" title="Neon"></button>
+                    <button type="button" data-color="#4d8bff" title="Cobalt"></button>
+                    <button type="button" data-color="#f4d35e" title="Gold"></button>
                   </div>
                 </div>
-              </details>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- TAB 3: VOICE -->
+        <section class="tab-pane" data-pane="voice">
+          <div class="pane-head">
+            <h1 data-i18n="paneVoiceTitle">Voice &amp; Microphone</h1>
+            <p data-i18n="voiceDesc">Animates your companion's mouth when you talk. 100% local — never records or sends audio.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-head-inline">
+              <div class="card-title" data-i18n="cardMic">Microphone</div>
+              <span class="privacy-chip" data-i18n="localBadge">100% Local</span>
+            </div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="voiceEnabledShort">Enable voice lip-sync</span>
+              <input type="checkbox" data-key="voiceEnabled" />
+            </label>
+
+            <div class="setting-row" id="voiceDeviceRow">
+              <span class="row-label" data-i18n="voiceDeviceLabel">Input device</span>
+              <div class="mic-select-wrap">
+                <select data-key="voiceDeviceId" id="voiceDeviceSelect"></select>
+                <button type="button" id="btnRefreshMics" class="btn-soft icon-only" title="Refresh microphones">↻</button>
+              </div>
+            </div>
+
+            <div class="voice-meter-box" id="voiceMeterBox">
+              <div class="voice-meter-head">
+                <span data-i18n="voiceMeterLabel">Live input level</span>
+                <output id="voiceMeterPct">0 %</output>
+              </div>
+              <div class="voice-meter-track">
+                <div class="voice-meter-fill" id="voiceMeterFill"></div>
+                <div class="voice-meter-thresh" id="voiceThresholdMarker"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" data-i18n="cardVoiceTuning">Voice Tuning</div>
+            <label class="setting-row" id="voiceThresholdRow">
+              <span class="row-label"><span data-i18n="voiceThresholdLabel">Noise gate threshold</span> <output class="val-pill" data-out="voiceThreshold"></output></span>
+              <input type="range" data-key="voiceThreshold" min="4" max="80" step="1" />
+            </label>
+            <label class="setting-row" id="voiceMouthScaleRow">
+              <span class="row-label"><span data-i18n="voiceMouthScaleLabel">Mouth opening</span> <output class="val-pill" data-out="voiceMouthScale"></output></span>
+              <input type="range" data-key="voiceMouthScale" min="0.5" max="1.8" step="0.05" />
+            </label>
+            <label class="setting-row check-row" id="voiceHeadBobRow">
+              <span class="row-label" data-i18n="voiceHeadBob">Gentle head bob while talking</span>
+              <input type="checkbox" data-key="voiceHeadBob" />
+            </label>
+            <label class="setting-row check-row" id="voiceWakeRow">
+              <span class="row-label" data-i18n="voiceWakeOnTalk">Wake companion when you speak</span>
+              <input type="checkbox" data-key="voiceWakeOnTalk" />
+            </label>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scVoiceShort">Toggle voice shortcut</span>
+              <input type="text" class="shortcut-input" data-shortcut="voiceShortcut" readonly placeholder="Press a key…" />
             </div>
           </div>
         </section>
 
-        <!-- Bloque 5b: Voz y Micrófono -->
-        <section class="nav-block" data-block="voice">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-                <line x1="12" y1="19" x2="12" y2="23"></line>
-                <line x1="8" y1="23" x2="16" y2="23"></line>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navVoice">Voz y Micrófono</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <p class="section-desc" data-i18n="voiceDesc">Mueve la boca del personaje en vivo al detectar tu voz por micrófono. 100 % local, nunca graba ni envía audio.</p>
+        <!-- TAB 4: WINDOW & OBS -->
+        <section class="tab-pane" data-pane="window">
+          <div class="pane-head">
+            <h1 data-i18n="paneWindowTitle">Window &amp; OBS</h1>
+            <p data-i18n="paneWindowSub">Streaming capture, screen placement, and desktop behavior.</p>
+          </div>
 
-              <label class="row check">
-                <span data-i18n-html="voiceEnabledHtml"><b>Activar detección de voz</b> (animación de boca al hablar)</span>
-                <input type="checkbox" data-key="voiceEnabled" />
-              </label>
+          <div class="card card-obs">
+            <div class="card-head-inline">
+              <div class="card-title" data-i18n="cardObs">OBS / Streaming</div>
+              <span class="obs-chip">OBS Ready</span>
+            </div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="greenScreenShort">Green screen mini window</span>
+              <input type="checkbox" data-key="greenScreen" />
+            </label>
+            <p class="card-hint" data-i18n="greenScreenNote">Turns your companion into a standalone window ("MirrorCat - OBS Green Screen") ready for OBS Window Capture.</p>
+          </div>
 
-              <div class="row" id="voiceDeviceRow">
-                <span data-i18n="voiceDeviceLabel">Micrófono</span>
-                <div class="mic-select-wrap">
-                  <select data-key="voiceDeviceId" id="voiceDeviceSelect"></select>
-                  <button type="button" id="btnRefreshMics" class="ghost small" title="Actualizar micrófonos">↻</button>
-                </div>
-              </div>
-
-              <div class="voice-meter-box" id="voiceMeterBox">
-                <div class="voice-meter-head">
-                  <span data-i18n="voiceMeterLabel">Nivel de micrófono en vivo</span>
-                  <output id="voiceMeterPct">0 %</output>
-                </div>
-                <div class="voice-meter-track">
-                  <div class="voice-meter-fill" id="voiceMeterFill"></div>
-                  <div class="voice-meter-thresh" id="voiceThresholdMarker"></div>
-                </div>
-              </div>
-
-              <label class="row" id="voiceThresholdRow">
-                <span><em data-i18n="voiceThresholdLabel" style="font-style:normal">Umbral de voz (filtro de ruido)</em> <output data-out="voiceThreshold"></output></span>
-                <input type="range" data-key="voiceThreshold" min="4" max="80" step="1" />
-              </label>
-
-              <label class="row" id="voiceMouthScaleRow">
-                <span><em data-i18n="voiceMouthScaleLabel" style="font-style:normal">Apertura de boca</em> <output data-out="voiceMouthScale"></output></span>
-                <input type="range" data-key="voiceMouthScale" min="0.5" max="1.8" step="0.05" />
-              </label>
-
-              <label class="row check" id="voiceHeadBobRow">
-                <span data-i18n="voiceHeadBob">Mover suavemente la cabecita al ritmo de la voz</span>
-                <input type="checkbox" data-key="voiceHeadBob" />
-              </label>
-
-              <label class="row check" id="voiceWakeRow">
-                <span data-i18n="voiceWakeOnTalk">Despertar al personaje cuando detecte tu voz</span>
-                <input type="checkbox" data-key="voiceWakeOnTalk" />
-              </label>
-
-              <div class="row">
-                <span data-i18n-html="scVoiceHtml">Atajo para <b>Activar / Desactivar Voz</b></span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="voiceShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
+          <div class="card">
+            <div class="card-title" data-i18n="cardPosition">Position</div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="freeMoveShort">Move freely anywhere on screen</span>
+              <input type="checkbox" data-key="freeMove" />
+            </label>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="dragModeRow">Quick placement</span>
+              <div class="btn-pair">
+                <button type="button" id="btnMoveCat" class="btn-soft" data-i18n="btnMoveCat">✥ Enable drag</button>
+                <button type="button" id="btnResetPos" class="btn-soft" data-i18n="btnResetPos">⤾ Reset corner</button>
               </div>
             </div>
           </div>
-        </section>
 
-        <!-- Bloque 6: Posición, Pantalla Completa y Comportamiento -->
-        <section class="nav-block" data-block="behavior">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navBehavior">Posición, Pantalla Completa y Comportamiento</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <label class="row check">
-                <span data-i18n-html="freeMoveHtml"><b>Permitir mover al gato en cualquier lado de la pantalla</b> (arrastrar libremente sin limitarse a una esquina)</span>
-                <input type="checkbox" data-key="freeMove" />
-              </label>
-              <div class="row">
-                <span data-i18n="dragModeRow">Modo arrastrar al gato (o usa tu tecla de atajo)</span>
-                <div class="btn-pair">
-                  <button type="button" id="btnMoveCat" class="ghost small" data-i18n="btnMoveCat">✥ Habilitar arrastre ahora</button>
-                  <button type="button" id="btnResetPos" class="ghost small" data-i18n="btnResetPos">⤾ Volver a la esquina</button>
-                </div>
-              </div>
-              <label class="row check"><span data-i18n-html="overFullscreenHtml"><b>Modo pantalla completa</b> (visible encima de juegos y apps fullscreen)</span><input type="checkbox" data-key="overFullscreen" /></label>
-              <p class="option-note" data-i18n="overFullscreenNote">En juegos con DirectX 11 / 12 o Vulkan, asegúrate de que el juego esté en Pantalla completa sin bordes (Borderless Fullscreen / Ventana sin bordes) o con las Optimizaciones de pantalla completa de Windows activas</p>
-              <label class="row check"><span data-i18n="alwaysOnTop">Siempre encima de las ventanas normales</span><input type="checkbox" data-key="alwaysOnTop" /></label>
-              <label class="row check"><span data-i18n="clickThrough">Atravesar clics (modo fantasma)</span><input type="checkbox" data-key="clickThrough" /></label>
-              <label class="row check"><span data-i18n="privacyMode">Modo privado (lentes de sol oscuros y oculta qué tecla pulsas)</span><input type="checkbox" data-key="privacyMode" /></label>
-              <label class="row check"><span data-i18n="followEverywhere">Seguir el cursor con la mirada por toda la pantalla</span><input type="checkbox" data-key="followEverywhere" /></label>
-              <label class="row">
-                <span><em data-i18n="sleepAfterLabel" style="font-style:normal">Se duerme tras</em> <output data-out="sleepAfter"></output></span>
-                <input type="range" data-key="sleepAfter" min="10" max="600" step="10" />
-              </label>
-              <label class="row check"><span data-i18n="particles">Partículas (corazones ♥, ronroneos y chispas ✦)</span><input type="checkbox" data-key="particles" /></label>
-              <label class="row check"><span data-i18n-html="greenScreenHtml">Pantalla verde (Mini ventana para <b>OBS / Streaming</b>)</span><input type="checkbox" data-key="greenScreen" /></label>
-              <p class="option-note" data-i18n="greenScreenNote">Convierte al personaje en una mini ventana independiente ("MirrorCat - OBS Green Screen") con fondo verde detectable directamente en Captura de ventana de OBS Studio.</p>
-              <label class="row check"><span data-i18n="launchAtLogin">Iniciar con Windows</span><input type="checkbox" data-key="launchAtLogin" /></label>
-            </div>
+          <div class="card">
+            <div class="card-title" data-i18n="cardBehavior">Behavior</div>
+            <label class="setting-row check-row">
+              <span class="row-label" data-i18n="overFullscreenShort">Stay visible over fullscreen games</span>
+              <input type="checkbox" data-key="overFullscreen" />
+            </label>
+            <p class="card-hint" data-i18n="overFullscreenNote">For DirectX 11/12 or Vulkan games, use Borderless Fullscreen (Borderless Window).</p>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="alwaysOnTop">Always on top of windows</span><input type="checkbox" data-key="alwaysOnTop" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="clickThrough">Ghost mode (click-through)</span><input type="checkbox" data-key="clickThrough" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="privacyMode">Private mode (sunglasses &amp; hide keys)</span><input type="checkbox" data-key="privacyMode" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="followEverywhere">Follow mouse cursor everywhere</span><input type="checkbox" data-key="followEverywhere" /></label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="particles">Particles (hearts, purrs &amp; sparks)</span><input type="checkbox" data-key="particles" /></label>
+            <label class="setting-row">
+              <span class="row-label"><span data-i18n="sleepAfterLabel">Falls asleep after</span> <output class="val-pill" data-out="sleepAfter"></output></span>
+              <input type="range" data-key="sleepAfter" min="10" max="600" step="10" />
+            </label>
+            <label class="setting-row check-row"><span class="row-label" data-i18n="launchAtLogin">Launch with Windows</span><input type="checkbox" data-key="launchAtLogin" /></label>
           </div>
         </section>
 
-        <!-- Bloque 7: Accesos Rápidos -->
-        <section class="nav-block" data-block="shortcuts">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navShortcuts">Accesos Rápidos (Teclas de Atajo)</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <p class="section-desc" data-i18n-html="shortcutsDescHtml">Haz clic en un campo y presiona la tecla o combinación que quieras usar (por ejemplo: <kbd>F8</kbd>, <kbd>Alt+M</kbd>, <kbd>Ctrl+Alt+T</kbd>).</p>
+        <!-- TAB 5: SHORTCUTS & STATS -->
+        <section class="tab-pane" data-pane="shortcuts">
+          <div class="pane-head">
+            <h1 data-i18n="paneShortcutsTitle">Shortcuts &amp; Stats</h1>
+            <p data-i18n="paneShortcutsSub">Your local keystroke counter and global hotkeys.</p>
+          </div>
 
-              <div class="row">
-                <span data-i18n-html="scMoveHtml">Atajo para <b>Mover al gato</b> por cualquier lado de la pantalla</span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="moveShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
-              </div>
+          <div class="card">
+            <div class="card-head-inline">
+              <div class="card-title" data-i18n="navStats">Activity</div>
+              <button type="button" id="resetStats" class="btn-soft small" data-i18n="resetStatsBtn">Reset stats</button>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-tile"><strong id="statToday">0</strong><span data-i18n="statTodayLabel">Keys today</span></div>
+              <div class="stat-tile"><strong id="statTotal">0</strong><span data-i18n="statTotalLabel">Total keys</span></div>
+              <div class="stat-tile"><strong id="statClicks">0</strong><span data-i18n="statClicksLabel">Clicks</span></div>
+            </div>
+            <p class="card-hint center" data-i18n="statsNote">100% local &amp; private: counts presses only, never logs typed text.</p>
+          </div>
 
-              <div class="row">
-                <span data-i18n-html="scGhostHtml">Atajo para <b>Modo Fantasma</b> (atravesar clics)</span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="ghostShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
-              </div>
+          <div class="card">
+            <div class="card-title" data-i18n="navShortcuts">Global Shortcuts</div>
+            <p class="card-hint top" data-i18n-html="shortcutsDescHtml">Click any field and press a key or combo (e.g. <kbd>F8</kbd>, <kbd>Ctrl+Alt+T</kbd>).</p>
 
-              <div class="row">
-                <span data-i18n-html="scPrivacyHtml">Atajo para <b>Modo Privado</b></span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="privacyShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
-              </div>
-
-              <div class="row">
-                <span data-i18n-html="scVisibleHtml">Atajo para <b>Mostrar / Esconder</b> al gato</span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="visibleShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
-              </div>
-
-              <div class="row">
-                <span data-i18n-html="scVoiceHtml">Atajo para <b>Activar / Desactivar Voz</b></span>
-                <div class="shortcut-box">
-                  <input type="text" class="shortcut-input" data-shortcut="voiceShortcut" readonly placeholder="Presiona una tecla…" />
-                </div>
-              </div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scMoveShort">Move companion</span>
+              <input type="text" class="shortcut-input" data-shortcut="moveShortcut" readonly placeholder="Press a key…" />
+            </div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scGhostShort">Ghost mode (click-through)</span>
+              <input type="text" class="shortcut-input" data-shortcut="ghostShortcut" readonly placeholder="Press a key…" />
+            </div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scPrivacyShort">Private mode</span>
+              <input type="text" class="shortcut-input" data-shortcut="privacyShortcut" readonly placeholder="Press a key…" />
+            </div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scVisibleShort">Show / Hide companion</span>
+              <input type="text" class="shortcut-input" data-shortcut="visibleShortcut" readonly placeholder="Press a key…" />
+            </div>
+            <div class="setting-row">
+              <span class="row-label" data-i18n="scVoiceShort">Toggle voice mode</span>
+              <input type="text" class="shortcut-input" data-shortcut="voiceShortcut" readonly placeholder="Press a key…" />
             </div>
           </div>
         </section>
-
-        <!-- Bloque 8: Estadísticas -->
-        <section class="nav-block" data-block="stats">
-          <button type="button" class="nav-trigger" aria-expanded="false">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="18" y1="20" x2="18" y2="10"></line>
-                <line x1="12" y1="20" x2="12" y2="4"></line>
-                <line x1="6" y1="20" x2="6" y2="14"></line>
-              </svg>
-            </span>
-            <span class="nav-label" data-i18n="navStats">Estadísticas</span>
-            <span class="nav-chevron">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </span>
-          </button>
-          <div class="nav-panel">
-            <div class="nav-panel-inner">
-              <div class="stats">
-                <div><strong id="statToday">0</strong><span data-i18n="statTodayLabel">teclas hoy</span></div>
-                <div><strong id="statTotal">0</strong><span data-i18n="statTotalLabel">teclas en total</span></div>
-                <div><strong id="statClicks">0</strong><span data-i18n="statClicksLabel">clics</span></div>
-              </div>
-              <p class="note" data-i18n="statsNote">100 % local y privado: solo cuenta pulsaciones, jamás registra texto ni se conecta a servidores.</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <footer class="card-footer">
-        <button id="resetStats" class="ghost" data-i18n="resetStatsBtn">Reiniciar estadísticas</button>
-        <button id="resetSettings" class="ghost" data-i18n="resetSettingsBtn">Restaurar todo por defecto</button>
-      </footer>
+      </main>
     </div>
   </div>
 

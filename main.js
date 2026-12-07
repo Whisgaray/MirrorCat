@@ -123,11 +123,11 @@ const DEFAULT_LOWPOLY_CUSTOM_COAT = {
 
 const DEFAULTS = {
   name: 'MirrorCat',
-  language: 'es',
+  language: 'en',
   character: 'cat',
   coatId: 'void',
   ganutriaCoatId: 'ganutria',
-  lowpolyCoatId: 'lowpoly-peach',
+  lowpolyCoatId: 'lowpoly-cosmic',
   fur: '#0d0b14',
   eye: '#c6ff4d',
   accent: '#9b6bff',
@@ -171,7 +171,7 @@ const DEFAULTS = {
   privacyMark: true,
   boardColor: '#15121e',
   keyColor: '#9b6bff',
-  mouseBodyColor: '#fbfbf3',
+  mouseBodyColor: '#2d3138',
   mouseColor: '#c6ff4d',
   chipBgColor: '#100d1a',
   chipTextColor: '#c6ff4d',
@@ -288,7 +288,7 @@ function loadStore() {
       rawSettings.ganutriaCoatId = 'ganutria';
     }
     if (!LOWPOLY_COAT_LIST.some((c) => c.id === rawSettings.lowpolyCoatId)) {
-      rawSettings.lowpolyCoatId = 'lowpoly-peach';
+      rawSettings.lowpolyCoatId = 'lowpoly-cosmic';
     }
     // Migrar a las nuevas proporciones chibi predeterminadas por personaje
     if (rawSettings.shapeVersion !== 4) {
@@ -349,11 +349,34 @@ let dragState = null;
 let moveMode = false;
 let moveModeStartedAt = 0;
 let overModelHit = false;
+let lastAppliedIgnore = null;
 let recreatingCatWin = false;
+
+function applyClickThrough(force = false) {
+  if (!catWin || catWin.isDestroyed()) return;
+  let shouldIgnore = false;
+  if (settings.greenScreen) {
+    shouldIgnore = false;
+  } else if (settings.clickThrough && !moveMode) {
+    shouldIgnore = true;
+  } else if (moveMode || dragState || overModelHit) {
+    shouldIgnore = false;
+  } else {
+    shouldIgnore = true;
+  }
+  if (!force && lastAppliedIgnore === shouldIgnore) return;
+  lastAppliedIgnore = shouldIgnore;
+  if (shouldIgnore) {
+    catWin.setIgnoreMouseEvents(true, { forward: true });
+  } else {
+    catWin.setIgnoreMouseEvents(false);
+  }
+}
 
 function elevateCatWindow() {
   if (!catWin || catWin.isDestroyed() || !catWin.isVisible()) return;
-  if (settings.greenScreen) return;
+  if (settings.greenScreen || dragState) return;
+  if (!settings.clickThrough && overModelHit) return;
   if (settings.overFullscreen) {
     // Alternar el nivel invalida la caché interna de Electron en Windows y fuerza SetWindowPos(HWND_TOPMOST) en C++
     catWin.setAlwaysOnTop(true, 'pop-up-menu', 1);
@@ -407,10 +430,11 @@ function setMoveMode(active) {
   if (moveMode === next) return;
   moveMode = next;
   moveModeStartedAt = Date.now();
+  lastCursor.x = NaN;
   if (catWin && !catWin.isDestroyed()) {
     if (moveMode) {
       catWin.showInactive();
-      catWin.setIgnoreMouseEvents(false);
+      applyClickThrough(true);
     } else {
       const [x, y] = catWin.getPosition();
       settings.x = x;
@@ -431,6 +455,7 @@ function finishDrag() {
   if (!dragState) return;
   const wasMoved = dragState.moved;
   dragState = null;
+  lastCursor.x = NaN;
   if (catWin && !catWin.isDestroyed()) {
     const [x, y] = catWin.getPosition();
     settings.x = x;
@@ -439,6 +464,8 @@ function finishDrag() {
   }
   if (moveMode && wasMoved) {
     setMoveMode(false);
+  } else {
+    applyClickThrough(true);
   }
 }
 
@@ -558,11 +585,12 @@ function recreateCatWindow() {
 
 function applyWindowFlags() {
   if (!catWin || catWin.isDestroyed()) return;
+  lastAppliedIgnore = null;
   if (settings.greenScreen) {
     // En modo mini ventana OBS: ventana estándar interactiva (nunca click-through ni oculta a OBS)
     catWin.setAlwaysOnTop(Boolean(settings.alwaysOnTop));
     catWin.setVisibleOnAllWorkspaces(false);
-    catWin.setIgnoreMouseEvents(false);
+    applyClickThrough(true);
     return;
   }
   if (settings.alwaysOnTop || settings.overFullscreen) {
@@ -578,13 +606,7 @@ function applyWindowFlags() {
     catWin.setAlwaysOnTop(false);
     catWin.setVisibleOnAllWorkspaces(false);
   }
-  if (settings.clickThrough && !moveMode) {
-    catWin.setIgnoreMouseEvents(true, { forward: true });
-  } else if (moveMode || dragState) {
-    catWin.setIgnoreMouseEvents(false);
-  } else {
-    catWin.setIgnoreMouseEvents(!overModelHit, { forward: true });
-  }
+  applyClickThrough(true);
 }
 
 function openSettings() {
@@ -595,8 +617,8 @@ function openSettings() {
     return;
   }
   settingsWin = new BrowserWindow({
-    width: 465,
-    height: 565,
+    width: 700,
+    height: 550,
     frame: false,
     transparent: true,
     backgroundColor: '#00000000',
@@ -815,7 +837,7 @@ function updateSettings(patch) {
       clean.mouseColor = '#C67B39';
     } else if (clean.character === 'cat') {
       clean.boardColor = '#15121e';
-      clean.mouseBodyColor = '#fbfbf3';
+      clean.mouseBodyColor = '#2d3138';
       clean.mouseColor = '#c6ff4d';
     }
   }
@@ -843,7 +865,8 @@ function updateSettings(patch) {
       settings.y = ny;
     }
   }
-  if ('alwaysOnTop' in clean || 'clickThrough' in clean || 'overFullscreen' in clean) {
+  if ('alwaysOnTop' in clean || 'clickThrough' in clean || 'overFullscreen' in clean || 'character' in clean || 'scale' in clean) {
+    lastCursor.x = NaN;
     applyWindowFlags();
   }
   if ('visibleShortcut' in clean || 'ghostShortcut' in clean || 'privacyShortcut' in clean || 'moveShortcut' in clean || 'voiceShortcut' in clean) {
@@ -1464,6 +1487,7 @@ ipcMain.on('window:drag-start', () => {
     startY: wy,
     moved: false,
   };
+  applyClickThrough(true);
 });
 ipcMain.on('window:drag-end', () => {
   finishDrag();
@@ -1476,14 +1500,8 @@ ipcMain.on('window:reset-position', () => {
   resetPosition();
 });
 ipcMain.on('window:set-hit', (_e, hit) => {
-  const next = Boolean(hit);
-  if (overModelHit === next) return;
-  overModelHit = next;
-  if (!catWin || catWin.isDestroyed()) return;
-  if (settings.greenScreen) return;
-  if (!settings.clickThrough && !moveMode && !dragState) {
-    catWin.setIgnoreMouseEvents(!overModelHit, { forward: true });
-  }
+  overModelHit = Boolean(hit);
+  applyClickThrough(false);
 });
 
 // ---------------------------------------------------------------------------

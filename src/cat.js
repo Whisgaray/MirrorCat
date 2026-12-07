@@ -31,8 +31,20 @@ let voidUntil = 0;
 let voidActive = false;
 let keyTimes = [];
 let lastCursor = null;
+let lastCursorNorm = null;
 let lastHeartTime = 0;
-let lastHitState = false;
+let lastHitState = null;
+
+function recheckHit(force = false) {
+  if (!cat3d || !lastCursorNorm) return;
+  const { nx, ny } = lastCursorNorm;
+  const inBounds = Math.abs(nx) <= 1 && Math.abs(ny) <= 1;
+  const hit = inBounds && Boolean(cat3d.overPet?.(nx, ny));
+  if (force || hit !== lastHitState) {
+    lastHitState = hit;
+    window.gato.setHit?.(hit);
+  }
+}
 
 // Estado de Voz (Web Audio API 100 % local)
 let voiceAudioCtx = null;
@@ -148,6 +160,13 @@ function applySettings(s) {
   if (s.showGamepad === false && gamepadActive) {
     setGamepadActive(false);
   }
+  if (s.clickThrough && pointerDownInfo) {
+    pointerDownInfo = null;
+  }
+  // Re-sincronizar hitbox inmediatamente tras cambiar de modelo, escala o desactivar modo fantasma
+  lastHitState = null;
+  requestAnimationFrame(() => recheckHit(true));
+  setTimeout(() => recheckHit(true), 80);
   syncVoiceEngine(s);
 }
 
@@ -440,12 +459,8 @@ function onCursor({ dx, dy, nx, ny }) {
       cat3d.pointerMoved(nx, ny);
     }
     // Hitbox ajustada exactamente a la silueta 3D del personaje, teclado y ratón
-    const inBounds = Math.abs(nx) <= 1 && Math.abs(ny) <= 1;
-    const hit = inBounds && Boolean(cat3d.overPet?.(nx, ny));
-    if (hit !== lastHitState) {
-      lastHitState = hit;
-      window.gato.setHit?.(hit);
-    }
+    lastCursorNorm = { nx, ny };
+    recheckHit(false);
   }
 
   if (lastCursor) {
