@@ -1,4 +1,4 @@
-# MirrorCat 🐈‍⬛✦
+# MirrorCat 🐈‍⬛
 
 Tu gato 3D de escritorio basado en el motor visual de **LittleOne** con identidad propia **MirrorCat**: sigue la trayectoria del mouse con los ojos y la cabeza por toda la pantalla, desliza su mini-ratón 3D con rueda animada y golpea físicamente cada tecla de su teclado 3D en tiempo real mientras escribes.
 
